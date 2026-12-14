@@ -3,6 +3,7 @@
 import base64
 import html
 import json
+import shutil
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -22,13 +23,15 @@ def inline(doc, name, actual=None):
 
 
 page = source('index.html')
+media = {}
 for name, mime in [
     ('lab.mp4', 'video/mp4'),
     ('fault.mp4', 'video/mp4'),
     ('score.m4a', 'audio/mp4'),
 ]:
     data = base64.b64encode((here / name).read_bytes()).decode()
-    page = page.replace(f'src="{name}"', f'src="data:{mime};base64,{data}"')
+    media[name] = f'data:{mime};base64,{data}'
+    page = page.replace(f'src="{name}"', f'src="{media[name]}"')
 records = [
     json.loads(s) for s in (root / 'evidence/live.jsonl').read_text().splitlines()
 ]
@@ -75,3 +78,15 @@ page = page.replace(
 <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 Arial">{notes}\n\n{license_text}</pre></dialog>''',
 )
 (out / 'BlindClock-Interactive.html').write_text(page, encoding='utf-8')
+
+# Keep the interactive crossing independent of the optional film download.
+site = out / 'blind-clock'
+(site / 'film').mkdir(parents=True, exist_ok=True)
+for asset in ('cases.js', 'crossing.js', 'lab.html', 'film/study.js', 'film/street.js'):
+    shutil.copyfile(here.parent / asset, site / asset)
+landing = source('../index.html').replace('href="film/index.html"', 'href="film.html"')
+(site / 'index.html').write_text(landing, encoding='utf-8')
+for name, encoded in media.items():
+    shutil.copyfile(here / name, site / name)
+    page = page.replace(encoded, name)
+(site / 'film.html').write_text(page, encoding='utf-8')

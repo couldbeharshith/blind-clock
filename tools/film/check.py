@@ -7,6 +7,21 @@ here = Path(__file__).resolve().parent
 out = here.parents[1] / 'build'
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    crossing = browser.new_page(offline=True)
+    crossing.goto((out / 'blind-clock/index.html').as_uri())
+    crossing.locator('#error').get_by_text('4.01').wait_for(timeout=5000)
+    assert not crossing.locator('video').count()
+    for label, distance in [('Clear', '0.40'), ('Delayed', '1.76'), ('Dropout', '4.01')]:
+        crossing.get_by_role('button', name=label).click()
+        assert crossing.inner_text('#error') == distance
+        assert crossing.inner_text('#time') == '2.00 s'
+    crossing.uncheck('#area')
+    crossing.fill('#seek', '2400')
+    assert 'precision left' in crossing.inner_text('#status')
+    for width in (320, 390, 800, 1366):
+        crossing.set_viewport_size({'width': width, 'height': 800})
+        assert crossing.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    crossing.close()
     for file in (here / 'index.html', out / 'BlindClock-Interactive.html'):
         page = browser.new_page(viewport=dict(width=1440, height=900), offline=True)
         page.set_default_timeout(6000)
@@ -37,6 +52,7 @@ with sync_playwright() as p:
         page.click('#try')
         lab = page.frame_locator('#experimentframe')
         lab.locator('#clock').select_option(index=2)
+        lab.locator('#results > summary').click()
         assert '676' in lab.locator('#paired').inner_text()
         assert '365' in lab.locator('#scores').inner_text()
         page.click('#back')

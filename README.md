@@ -8,8 +8,8 @@ BlindClock runs on **QNX 8.0**. It estimates how long each report stays precise 
 
 ## See it in 60 seconds
 
-1. Open the demo and choose **Try the junction lab**. Change the clock error and watch the same report expire at a different time.
-2. Return to the player and choose **Inspect QNX session**. Stop at **Expiry** to see the roadside track lose precision while the other sensor keeps reporting.
+1. Switch from **Clear** to **Dropout**. At two seconds, the last report goes from 0.40 m to 4.01 m off. Toggle **Show possible positions** to see what BlindClock retains after expiry.
+2. Press play or drag the timeline to watch the signal recover. For a recorded producer failure, open **Film**, choose **Inspect QNX session** and select **Expiry**.
 
 ## Verify it on QNX
 

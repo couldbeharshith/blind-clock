@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlindClock · The blind crossing</title>
+    <meta
+      name="description"
+      content="Cut a roadside sensor’s signal and see how BlindClock handles a hidden cyclist. Interactive QNX 8.0 replay."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f6f0;
+        color: #102237;
+        font:
+          16px/1.45 'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      main,
+      header,
+      footer {
+        width: min(1190px, 92%);
+        margin: auto;
+      }
+      header,
+      footer,
+      nav,
+      .brand,
+      .row,
+      .timeline,
+      .metric {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      header {
+        height: 80px;
+        border-bottom: 1px solid #10223723;
+      }
+      .brand {
+        gap: 8px;
+        font-size: 23px;
+        font-weight: 750;
+        letter-spacing: -1px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      nav a {
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      nav a:hover,
+      footer a:hover {
+        color: #00745c;
+        text-decoration: underline;
+      }
+      nav a:first-child {
+        border: 1px solid #10223740;
+        border-radius: 30px;
+        padding: 8px 15px;
+      }
+      h1 {
+        font-size: clamp(34px, 4.6vw, 66px);
+        letter-spacing: -0.058em;
+        line-height: 1.05;
+        margin: clamp(26px, 5vh, 60px) 0 12px;
+      }
+      h1 span {
+        color: #00745c;
+      }
+      p {
+        margin: 0;
+      }
+      .intro {
+        font-size: clamp(16px, 1.45vw, 20px);
+        color: #455869;
+        margin-bottom: 30px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: 1.95fr 1fr;
+        overflow: hidden;
+        border-radius: 24px;
+        background: #102237;
+        box-shadow: 0 12px 32px #10313e10;
+      }
+      .scene {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        background: white;
+      }
+      .map {
+        position: relative;
+        overflow: hidden;
+        min-height: 410px;
+      }
+      canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .timeline {
+        padding: 16px 22px;
+        gap: 15px;
+      }
+      button,
+      input {
+        cursor: pointer;
+        font: inherit;
+      }
+      button {
+        color: inherit;
+        background: none;
+        border: 0;
+        font-weight: 650;
+      }
+      :focus-visible {
+        outline: 3px solid #ed8535;
+        outline-offset: 3px;
+      }
+      #play {
+        background: #102237;
+        color: white;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        flex: none;
+        display: grid;
+        place-items: center;
+      }
+      #play:hover {
+        background: #00745c;
+      }
+      #seek {
+        min-width: 0;
+        width: 100%;
+        height: 28px;
+        accent-color: #087861;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      aside {
+        padding: clamp(22px, 2.6vw, 38px);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      h2 {
+        font-size: 15px;
+        letter-spacing: 0.01em;
+        margin: 0 0 12px;
+      }
+      .options {
+        border: 1px solid #ffffff33;
+        background: #091a2d;
+        border-radius: 13px;
+        display: flex;
+        padding: 4px;
+        gap: 2px;
+      }
+      .options button {
+        flex: 1;
+        border-radius: 9px;
+        font-size: 15px;
+        padding: 11px 4px;
+        color: #cedae6;
+      }
+      .options button:hover {
+        background: #ffffff18;
+      }
+      .options [aria-pressed='true'],
+      .options [aria-pressed='true']:hover {
+        background: #82efc8;
+        color: #102237;
+      }
+      .metric {
+        align-items: baseline;
+        margin: 28px 0 0;
+        font-weight: 650;
+        font-size: clamp(50px, 5vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.055em;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric small {
+        font-size: 0.54em;
+      }
+      #age {
+        font-size: 14px;
+        color: #ffb192;
+        letter-spacing: 0;
+        font-weight: 500;
+      }
+      .label {
+        color: #cedae6;
+        margin: 7px 0 23px;
+      }
+      .result {
+        padding-top: 20px;
+        border-top: 1px solid #ffffff32;
+      }
+      #status {
+        color: #82efc8;
+        font-size: 20px;
+        letter-spacing: -0.025em;
+      }
+      #meaning {
+        margin: 6px 0 20px;
+        color: #e3e9ee;
+        min-height: 3em;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .check input {
+        appearance: none;
+        margin: 0;
+        background: #44536a;
+        border-radius: 20px;
+        width: 40px;
+        height: 24px;
+        padding: 4px;
+        flex: none;
+      }
+      .check input:checked {
+        background: #82efc8;
+      }
+      .check input:before {
+        content: '';
+        display: block;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: white;
+      }
+      .check input:checked:before {
+        transform: translateX(16px);
+        background: #102237;
+      }
+      footer {
+        font-size: 14px;
+        color: #536474;
+        padding: 20px 0 32px;
+      }
+      footer strong {
+        color: #00745c;
+      }
+      @media (max-width: 925px) {
+        .board {
+          grid-template-columns: 1.45fr 1fr;
+        }
+        .map {
+          min-height: 340px;
+        }
+        aside {
+          padding: 20px;
+        }
+        .metric {
+          margin-top: 18px;
+        }
+      }
+      @media (max-width: 760px) {
+        header {
+          height: 62px;
+        }
+        nav {
+          gap: 12px;
+        }
+        nav a {
+          font-size: 13px;
+        }
+        nav a:first-child {
+          padding: 6px 10px;
+        }
+        .brand {
+          font-size: 20px;
+          gap: 5px;
+        }
+        h1 {
+          margin: 22px 0 9px;
+          font-size: clamp(28px, 7.9vw, 42px);
+        }
+        .intro {
+          margin-bottom: 18px;
+          font-size: 15px;
+        }
+        .board {
+          display: block;
+          border-radius: 17px;
+        }
+        .map {
+          min-height: 0;
+          aspect-ratio: 1.58;
+        }
+        .timeline {
+          padding: 8px 15px;
+          font-size: 14px;
+        }
+        #play {
+          width: 36px;
+          height: 36px;
+        }
+        h2 {
+          margin-bottom: 8px;
+          font-size: 14px;
+        }
+        .metric {
+          font-size: 46px;
+          margin-top: 16px;
+        }
+        .label {
+          margin: 3px 0 12px;
+          font-size: 14px;
+        }
+        .result {
+          padding-top: 12px;
+        }
+        #meaning {
+          margin: 3px 0 13px;
+          min-height: 0;
+          font-size: 15px;
+        }
+        #status {
+          font-size: 18px;
+        }
+        footer {
+          flex-wrap: wrap;
+          gap: 6px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 380px) {
+        nav a:first-child span {
+          display: none;
+        }
+        aside {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path
+            d="M16 3a13 13 0 1 0 13 13M16 9v8l6 4"
+            stroke="#00745c"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+          <circle cx="26" cy="6" r="4" fill="#f17746" /></svg
+        >BlindClock
+      </div>
+      <nav>
+        <a href="film/index.html">▷ Film <span>· 2:18</span></a
+        ><a href="https://github.com/couldbeharshith/blind-clock">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Where’s the cyclist <span>now?</span></h1>
+      <p class="intro">
+        A van blocks the car’s view. Switch the sensor signal to see how far the cyclist moves
+        between reports.
+      </p>
+      <div class="board">
+        <section class="scene" aria-label="Crossing replay">
+          <div class="map">
+            <canvas
+              id="film"
+              role="img"
+              aria-label="Overhead crossing with the cyclist, the last reported point and a circle of possible positions"
+            ></canvas>
+          </div>
+          <div class="timeline">
+            <button id="play" aria-label="Play crossing"></button>
+            <input
+              type="range"
+              min="1200"
+              max="2600"
+              step="50"
+              value="2000"
+              id="seek"
+              aria-label="Crossing time"
+            />
+            <output id="time" for="seek"></output>
+          </div>
+        </section>
+        <aside>
+          <h2 id="signal">Roadside signal</h2>
+          <div role="group" aria-labelledby="signal" class="options">
+            <button aria-pressed="false">Clear</button>
+            <button aria-pressed="false">Delayed</button>
+            <button aria-pressed="true">Dropout</button>
+          </div>
+          <div class="metric">
+            <span><span id="error"></span><small> m</small></span
+            ><span id="age"></span>
+          </div>
+          <p class="label">Distance from the last report</p>
+          <div class="result" aria-live="polite">
+            <strong id="status"></strong>
+            <p id="meaning"></p>
+          </div>
+          <label class="check"
+            ><input type="checkbox" id="area" checked />Show possible positions</label
+          >
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <span><strong>QNX 8.0</strong> · Recorded replay of a simulated crossing</span>
+      <a href="lab.html">Explore timing and test results ↗</a>
+    </footer>
+    <script src="cases.js"></script>
+    <script src="film/street.js"></script>
+    <script src="crossing.js"></script>
+  </body>
+</html>

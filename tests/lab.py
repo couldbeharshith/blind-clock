@@ -33,6 +33,8 @@ try:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(url)
         page.wait_for_function("document.querySelectorAll('#scores tr').length===3")
+        assert not page.locator('#timing').is_visible()
+        page.click('#results > summary')
         page.select_option('#trial', index=2)
         assert page.eval_on_selector('#trial', 'e=>e.selectedIndex') == 2
         assert page.locator('#timing tr').count() == 3

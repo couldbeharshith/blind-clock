@@ -130,6 +130,17 @@ small,
   font-size: 15px;
   color: inherit;
 }
+#results {
+  margin-top: 24px;
+}
+#results > summary {
+  padding: 16px;
+  background: #e0ece5;
+  border-radius: 12px;
+  color: #075e50;
+  cursor: pointer;
+  font-weight: 700;
+}
 section {
   margin-top: 28px;
   border-top: 1px solid #bcc8c1;
@@ -258,6 +269,8 @@ header {
 <div id="verdict" aria-live="polite"><b id="life"></b><p id="why"></p></div>
 <div id="details"></div>
 </aside></div>
+<details id="results">
+<summary>Explore traffic studies and QNX benchmarks</summary>
 <section><h2>What happens on a recorded drive?</h2>
 <p>Atlanta · Peachtree Street, vehicle 352. Same settings, with the outage repeated every five seconds.</p>
 <table><thead><tr><th>Method</th><th>Predictions</th><th>Withheld</th><th>Error &gt; 2 m</th></tr></thead><tbody id="scores"></tbody></table>
@@ -302,7 +315,7 @@ header {
 <p>Measured on QNX 8.0 · one virtual CPU · 2,000 reads per row · 128 source slots. Lower is faster.</p>
 <table><thead><tr><th>Client</th><th>Median</th><th>99th percentile</th><th>Slowest</th></tr></thead><tbody id="timing"></tbody></table>
 <p>Only the reader priority changes between the two busy trials. The CPU worker stays at the default priority. Each measurement includes message passing, evaluation and reply. VM observations cannot establish a deadline guarantee.</p>
-</section></main>
+</section></details></main>
 <script src="cases.js"></script>
 <script src="film/study.js"></script>
 <script>
