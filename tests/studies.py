@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import studies
 
-CAPTURE = ROOT / 'submission/evidence/studies'
+CAPTURE = ROOT / 'evidence/studies'
 
 
 class StudyTests(unittest.TestCase):

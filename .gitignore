@@ -1,7 +1,8 @@
 build/
 *.jsonl
-!submission/evidence/demo.jsonl
-!submission/evidence/live.jsonl
+!evidence/demo.jsonl
+!evidence/live.jsonl
 __pycache__/
 .qnx/
 agent_temp/
+/temp/

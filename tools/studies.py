@@ -130,7 +130,7 @@ def check(folder, budget, peer_budget=50):
     if not __debug__:
         raise RuntimeError('Run with Python assertions enabled')
     failed = peer_failed = False
-    reference = ROOT / 'submission/evidence/studies'
+    reference = ROOT / 'evidence/studies'
     manifest = (folder / 'sha256.txt').read_text().splitlines()
     assert len(manifest) == len(BINS)
     for name, line in zip(BINS, manifest):
@@ -225,7 +225,7 @@ if __name__ == '__main__':
     parser.add_argument('--peer-ms', type=int, default=50)
     args = parser.parse_args()
     folder = args.folder or (
-        ROOT / 'build' / 'studies' if args.guest else ROOT / 'submission/evidence/studies'
+        ROOT / 'build' / 'studies' if args.guest else ROOT / 'evidence/studies'
     )
     if args.guest:
         capture(args.guest, folder.resolve())

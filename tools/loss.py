@@ -69,7 +69,7 @@ def check(folder, budget, peer_budget, paired=False, report=None):
     for line, name in zip(manifest, names):
         assert re.fullmatch('[0-9a-f]{64}  ' + re.escape(name), line)
     queue = studies.rows(folder / 'queue.csv')
-    crossings = studies.rows(studies.ROOT / 'submission/evidence/studies/crossings.csv')
+    crossings = studies.rows(studies.ROOT / 'evidence/studies/crossings.csv')
     assert len(queue) == len(crossings) == 6
     for q, c in zip(queue, crossings):
         assert (q['loss'], q['rule'], q['attention_correct']) == (
@@ -239,7 +239,7 @@ if __name__ == '__main__':
     )
     args = parser.parse_args()
     folder = args.folder or (
-        studies.ROOT / 'build/loss' if args.guest else studies.ROOT / 'submission/evidence/loss'
+        studies.ROOT / 'build/loss' if args.guest else studies.ROOT / 'evidence/loss'
     )
     if args.paired and not args.folder:
         folder = folder / 'paired'

@@ -4,7 +4,7 @@
 
 Windows 11, Ryzen 7 7840HS, VMware Workstation, one vCPU, 1 GiB, QNX 8.0.0 x86_64, qcc GCC 12.2.0. Three sequential runs on one boot. Each scenario gets a new daemon. Host load and CPU placement were uncontrolled. The raw logs combine stdout then stderr. Terminated lines reflect intentional process teardown.
 
-[Trial 1](../submission/evidence/run1.log) · [Trial 2](../submission/evidence/run2.log) · [Trial 3](../submission/evidence/run3.log) · [SHA-256](../submission/evidence/sha256.txt) · [Trace](../submission/evidence/demo.jsonl) · [Reproduce](RUN.md)
+[Trial 1](../evidence/run1.log) · [Trial 2](../evidence/run2.log) · [Trial 3](../evidence/run3.log) · [SHA-256](../evidence/sha256.txt) · [Trace](../evidence/demo.jsonl) · [Reproduce](RUN.md)
 
 ## Can scheduling change the tail?
 
@@ -20,9 +20,9 @@ All 18,000 measured calls completed below 20 ms. Maximum observed latency was 10
 
 ### Kernel scheduling evidence
 
-The [two additional instrumented trials](../submission/evidence/schedule.log) used tracelogger. Within the filtered capture the daemon had 256 THRUNNING records at priority 10 in the baseline. With the reader raised it had 618 at priority 11 and 71 at 10. The worker remained at 10. Counts describe the trace window only. They cannot quantify CPU share or assign the timing improvement to a single kernel mechanism. The untraced trials above exclude logger overhead.
+The [two additional instrumented trials](../evidence/schedule.log) used tracelogger. Within the filtered capture the daemon had 256 THRUNNING records at priority 10 in the baseline. With the reader raised it had 618 at priority 11 and 71 at 10. The worker remained at 10. Counts describe the trace window only. They cannot quantify CPU share or assign the timing improvement to a single kernel mechanism. The untraced trials above exclude logger overhead.
 
-[Priority counts](../submission/evidence/running.json) · [Equal priority CSV.gz](../submission/evidence/normal.csv.gz) · [Raised reader CSV.gz](../submission/evidence/priority.csv.gz) · [Capture procedure](TESTBED.md)
+[Priority counts](../evidence/running.json) · [Equal priority CSV.gz](../evidence/normal.csv.gz) · [Raised reader CSV.gz](../evidence/priority.csv.gz) · [Capture procedure](TESTBED.md)
 
 ## Can it detect disappearance without polling?
 
@@ -30,7 +30,7 @@ The [two additional instrumented trials](../submission/evidence/schedule.log) us
 
 Every recorded demo passed the [19-event checker](../tools/check.py). Browser tests cover desktop and mobile widths, playback, controls and results loaded from a live guest and local files.
 
-In the [recorded live drill](../submission/evidence/live.jsonl) three successive sensor stops and restarts preserved the daemon PID. The last sample shows 730 timer pulses, 168 subscriber wake-ups, zero failed deliveries and three observed expirations. Worst observed expiry lag was 18 ms. This is a short functional test. A busy or suspended host can delay both pulses and notifications.
+In the [recorded live drill](../evidence/live.jsonl) three successive sensor stops and restarts preserved the daemon PID. The last sample shows 730 timer pulses, 168 subscriber wake-ups, zero failed deliveries and three observed expirations. Worst observed expiry lag was 18 ms. This is a short functional test. A busy or suspended host can delay both pulses and notifications.
 
 ## Does the projection help?
 
@@ -44,7 +44,7 @@ With 400 ms delay, 400 ms skew and 800 ms outage, velocity issued 1,080 predicti
 
 ## Four-site replication
 
-[All methods](../submission/evidence/combined.json) · [Site results](../submission/evidence/sites.json) · [Replication runner](../tools/sites.py)
+[All methods](../evidence/combined.json) · [Site results](../evidence/sites.json) · [Replication runner](../tools/sites.py)
 
 The same QNX binary processed 400 windows at each of four sites. The runner checked the guest executable against its SHA-256 in the build manifest before the three additional runs. Each site contributed 1,614,000 prediction opportunities across the 45 timing conditions described below. The recorded traffic supplies reference positions. Packet timing and sensor faults are synthetic.
 
@@ -60,7 +60,7 @@ The acceleration baseline had 41,337 large errors on the same shared frames. Acr
 
 ### Atlanta detail
 
-[QNX benchmark](../tests/fleet.c) · [45 conditions × 5 predictors](../submission/evidence/fleet.csv) · [Data selection](TESTBED.md#data-provenance)
+[QNX benchmark](../tests/fleet.c) · [45 conditions × 5 predictors](../evidence/fleet.csv) · [Data selection](TESTBED.md#data-provenance)
 
 For each of 400 other vehicle windows we injected delays of 100, 400 or 800 ms, signed clock offsets of −400, −100, 0, +100 or +400 ms and outages of 0, 800 or 1,600 ms. The replay starts after six history frames and transport delay. Position deltas over 300 ms give velocity. The acceleration baseline uses two such successive intervals with the acceleration vector limited to 4 m/s². Both conventional baselines use a 500 ms apparent-age cutoff. The exact-time diagnostic gets true packet age and has an information advantage.
 
@@ -78,7 +78,7 @@ For each of 400 other vehicle windows we injected delays of 100, 400 or 800 ms, 
 
 ## Could a fixed timeout do the same job?
 
-[Vehicle-level outcomes](../submission/evidence/audit.csv.gz) · [Cutoff curves](../submission/evidence/audit.json) · [Analysis](../tools/film/audit.py)
+[Vehicle-level outcomes](../evidence/audit.csv.gz) · [Cutoff curves](../evidence/audit.json) · [Analysis](../tools/film/audit.py)
 
 Both rules use the identical projected center, including the same clock bound and receipt constraint. The fixed rule issues if midpoint age is at most its cutoff. BlindClock uses the full validity policy, including source silence, age and motion limits. We compared 41 cutoffs from 0 through 2,000 ms in 50 ms increments on alternating sorted vehicle IDs, choosing the closest coverage to BlindClock on the first 200. The other 200 supply the results below. This split holds out vehicles for cutoff selection only. It is a follow-up analysis of the same Atlanta dataset, with no external validation.
 

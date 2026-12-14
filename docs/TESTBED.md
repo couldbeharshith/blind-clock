@@ -24,11 +24,11 @@ Open [Live testbed](http://127.0.0.1:8787/live). The first visit starts one supe
 | Switch between 9 m and 20 m | The crossing is at x = 12 m. Compare entry predictions while the sources stay healthy. The wide preset doubles full width to 7 m. |
 | CPU load | A QNX worker competes for one vCPU for up to 30 seconds. Stop it early with the same button. The single read value is a sample. Use the repeated benchmark for timing claims. |
 
-![Recorded stop and expiry](../submission/evidence/expired.png)
+![Recorded stop and expiry](../evidence/expired.png)
 
 The browser polls a loopback bridge. Only fixed commands pass through the supervisor's stdin. Native change notifications and a heartbeat every fifth timer pulse drive the observer. If no sample arrives for 800 ms the bridge stops returning the old sample. A disconnected browser dims the display and disables controls. Reconnect after restoring SSH. End the bridge with Ctrl+C before running any other daemon tests. Sensor processes use ordered sequence numbers across restarts.
 
-The offline player has **Inspect QNX session**. Scrub the captured [JSON Lines](../submission/evidence/live.jsonl) without a VM. Controls that would issue real commands are disabled. The junction lab separately runs two deterministic replays on the guest or reads the offline matrix.
+The offline player has **Inspect QNX session**. Scrub the captured [JSON Lines](../evidence/live.jsonl) without a VM. Controls that would issue real commands are disabled. The junction lab separately runs two deterministic replays on the guest or reads the offline matrix.
 
 ## Reproduce the instrumented run
 

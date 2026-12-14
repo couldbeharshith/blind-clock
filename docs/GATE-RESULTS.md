@@ -2,7 +2,7 @@
 
 **On US 101, 50 more first entries received advance warning at a cost of two extra false ticks. On Lankershim, the same rule failed the alert limit.** Retaining a disk helps diagnose an outage. Whether its warning belongs in a review queue depends on the site.
 
-[Written plan](GATE.md) · [Measured vehicle coordinates](../tools/prepare_gate.py) · [Native replay](../tests/gate.c) · [Independent labels and selection](../tools/gate.py) · [Results and full horizons](../submission/evidence/gate/results.json)
+[Written plan](GATE.md) · [Measured vehicle coordinates](../tools/prepare_gate.py) · [Native replay](../tests/gate.c) · [Independent labels and selection](../tools/gate.py) · [Results and full horizons](../evidence/gate/results.json)
 
 ## What transferred
 
@@ -37,7 +37,7 @@ Run `python tools/gate.py` to label and score the archived QNX predictions. To r
 
 ## What did disk growth add?
 
-After reviewing the planned comparison, we removed just the 750 ms timeout from the velocity warning heuristic. This exploratory control keeps the last point moving indefinitely. It provides no precision assurance. [QNX predictions](../submission/evidence/persistent/results.json) and an [independent Python calculation](../tools/persistent.py) agree. The same I-80 selection rule chose 2,000 ms for this control. Run `python tools/gate.py --persistent` or `python tools/persistent.py`.
+After reviewing the planned comparison, we removed just the 750 ms timeout from the velocity warning heuristic. This exploratory control keeps the last point moving indefinitely. It provides no precision assurance. [QNX predictions](../evidence/persistent/results.json) and an [independent Python calculation](../tools/persistent.py) agree. The same I-80 selection rule chose 2,000 ms for this control. Run `python tools/gate.py --persistent` or `python tools/persistent.py`.
 
 | Site | Persistent point, warned / eligible | Point false ticks | Point mean lead | Retained disk at selected 900 ms, warned / false ticks |
 |---|---:|---:|---:|---:|

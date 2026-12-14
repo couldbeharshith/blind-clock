@@ -6,7 +6,7 @@ import csv, gzip, hashlib, itertools, json, shutil
 
 root = Path(__file__).resolve().parents[2]
 out = root / 'build/results'
-dest = root / 'submission/evidence'
+dest = root / 'evidence'
 for line in (out / 'sha256.txt').read_text().splitlines():
     digest, name = line.split()
     assert hashlib.sha256((root / 'build' / name).read_bytes()).hexdigest() == digest

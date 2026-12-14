@@ -74,7 +74,7 @@ python tools/lesson.py
 qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Iinclude build/wake-lesson.c src/client.c -o build/bc-lesson
 ```
 
-Use the copy command below with build/bc-lesson added and make it executable on QNX. Run it against a fresh daemon before editing. Expect exit 2 after a timeout. Fill the TODO in build/wake-lesson.c, rebuild the exercise and retry against a new daemon. [Recorded target transcript](../submission/evidence/lesson.log) and [worked solution](../examples/wake.c). Trace these three steps.
+Use the copy command below with build/bc-lesson added and make it executable on QNX. Run it against a fresh daemon before editing. Expect exit 2 after a timeout. Fill the TODO in build/wake-lesson.c, rebuild the exercise and retry against a new daemon. [Recorded target transcript](../evidence/lesson.log) and [worked solution](../examples/wake.c). Trace these three steps.
 
 1. Initialize a pulse carrying 77, using the side connection, inherited priority and _PULSE_CODE_MINAVAIL.
 2. Register the event with the service connection, then call `bc_subscribe` with the registered event. Check both results. Registering with the kernel alone cannot tell the daemon to notify you.

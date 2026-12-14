@@ -8,7 +8,7 @@ For the uninstrumented v2 process-exit test and input CSV, start with [consumer 
 
 ## Make a decision in two commands
 
-From the repository root with Python 3.11 or later, inspect [the raw capture](../submission/evidence/studies). The second command deliberately fails the tighter budget and returns a nonzero status.
+From the repository root with Python 3.11 or later, inspect [the raw capture](../evidence/studies). The second command deliberately fails the tighter budget and returns a nonzero status.
 
 ```sh
 python tools/studies.py --budget-ms 50
@@ -38,7 +38,7 @@ The measurement build adds the first expiry dispatch timestamp, source sequence 
 
 All 360 transitions were observed, zero delivery failures. One peer completion gap exceeded 40 ms in the raised run. A faster isolated READ does not imply a faster fault response. Keep normal priority for this workload until repeated trials justify a change. The producer and reader share a process here. The competing worker and daemon are separate processes. One VM, fixed order and 120 samples per mode cannot establish a worst-case bound.
 
-A [second complete capture](../submission/evidence/studies/repeat) on the same VM produced idle, busy and raised p99 completion lags of 18, 31 and 32 ms. The 20 ms example failed on 60 of 360 reads in this repeat, versus 65 in the first. Run `python tools/studies.py --folder submission/evidence/studies/repeat`. The checker compares deterministic CSVs with the original and checks timing invariants separately. Run `python tests/studies.py` for label reconstruction and negative tests.
+A [second complete capture](../evidence/studies/repeat) on the same VM produced idle, busy and raised p99 completion lags of 18, 31 and 32 ms. The 20 ms example failed on 60 of 360 reads in this repeat, versus 65 in the first. Run `python tools/studies.py --folder evidence/studies/repeat`. The checker compares deterministic CSVs with the original and checks timing invariants separately. Run `python tests/studies.py` for label reconstruction and negative tests.
 
 ## Would we warn about the right object?
 
@@ -52,7 +52,7 @@ Labels come directly from the recorded points in the 20 × 3.5 m rectangle, inde
 | Drop expired hypotheses | 0 | 1.50 s | 229.5 | 735 | 2,846 |
 | Retain expired hypotheses | 0 | 2.00 s | 614.7 | 1,138 | 2,846 |
 
-[Raw results including no-loss controls](../submission/evidence/studies/crossings.csv). Hold disables motion and growth even before expiry, so delayed sources often conflict. Drop removes unusable slots from a copy while preserving expected masks. Retain is the shipping engine. Without loss, drop and retain agree on all metrics, including 1,343 correct first choices. During loss, retention gained 403 correct choices at a cost of 385.2 extra false object-seconds. Both caught every eligible first entry. Treat the output as a review queue, never a braking signal. A conservative disk touching the corridor can be a false warning relative to the observed point.
+[Raw results including no-loss controls](../evidence/studies/crossings.csv). Hold disables motion and growth even before expiry, so delayed sources often conflict. Drop removes unusable slots from a copy while preserving expected masks. Retain is the shipping engine. Without loss, drop and retain agree on all metrics, including 1,343 correct first choices. During loss, retention gained 403 correct choices at a cost of 385.2 extra false object-seconds. Both caught every eligible first entry. Treat the output as a review queue, never a braking signal. A conservative disk touching the corridor can be a false warning relative to the observed point.
 
 ## Does a simpler rule suffice?
 
@@ -60,10 +60,10 @@ Labels come directly from the recorded points in the 20 × 3.5 m rectangle, inde
 
 | Held-out windows | Fixed age | Projected travel | BlindClock |
 |---|---:|---:|---:|
-| [Atlanta](../submission/evidence/studies/policy.csv) | 137,600 / 16,000 | 120,338 / 85 | 113,114 / 106 |
-| [I-80](../submission/evidence/studies/i-80.csv) | 137,600 / 14,918 | 763 / 59 | 73,453 / 188 |
-| [US 101](../submission/evidence/studies/us-101.csv) | 137,600 / 27,402 | 3,195 / 36 | 54,057 / 27 |
-| [Lankershim](../submission/evidence/studies/lankershim.csv) | 137,600 / 23,829 | 71,701 / 116 | 91,646 / 40 |
+| [Atlanta](../evidence/studies/policy.csv) | 137,600 / 16,000 | 120,338 / 85 | 113,114 / 106 |
+| [I-80](../evidence/studies/i-80.csv) | 137,600 / 14,918 | 763 / 59 | 73,453 / 188 |
+| [US 101](../evidence/studies/us-101.csv) | 137,600 / 27,402 | 3,195 / 36 | 54,057 / 27 |
+| [Lankershim](../evidence/studies/lankershim.csv) | 137,600 / 23,829 | 71,701 / 116 | 91,646 / 40 |
 
 The speed rule wins on Atlanta by both counts. Its coverage collapses below 0.4% on both freeways. A nearly stationary object can meet a travel cutoff long after a feed dies. Require a separate liveness check. BlindClock also withholds most predictions. These follow-up comparisons reuse known datasets and simulated timing. [FHWA NGSIM attribution and CC BY-SA 3.0 terms](VALIDATION.md) apply to the trajectories and derived results.
 
@@ -76,4 +76,4 @@ The speed rule wins on Atlanta by both counts. Its coverage collapses below 0.4%
 
 ## Current build fingerprints
 
-The [latest capture](../submission/evidence/studies/current) repeats all five supplemental programs after the queue analysis was added to the crossing source. The changed assertion line numbers affect the crossing executable fingerprint. Its output and all four policy files reproduce the earlier captures. Use `python tools/studies.py --folder submission/evidence/studies/current` to inspect this run. Its timing samples are separate from the table above.
+The [latest capture](../evidence/studies/current) repeats all five supplemental programs after the queue analysis was added to the crossing source. The changed assertion line numbers affect the crossing executable fingerprint. Its output and all four policy files reproduce the earlier captures. Use `python tools/studies.py --folder evidence/studies/current` to inspect this run. Its timing samples are separate from the table above.

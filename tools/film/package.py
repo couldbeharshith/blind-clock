@@ -30,7 +30,7 @@ for name, mime in [
     data = base64.b64encode((here / name).read_bytes()).decode()
     page = page.replace(f'src="{name}"', f'src="data:{mime};base64,{data}"')
 records = [
-    json.loads(s) for s in (root / 'submission/evidence/live.jsonl').read_text().splitlines()
+    json.loads(s) for s in (root / 'evidence/live.jsonl').read_text().splitlines()
 ]
 replay = source('../live.html').replace(
     '<script>',

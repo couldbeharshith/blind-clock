@@ -1,6 +1,6 @@
 # Windows 11 and VMware Workstation
 
-For a two-minute review, open [Junction lab](../tools/lab.html) from a **local checkout**. Keep tools/cases.js and tools/film/study.js in place. All 27 settings work offline. Replay the original multi-source session in [Trace inspector](../tools/replay.html) by selecting [demo.jsonl](../submission/evidence/demo.jsonl).
+For a two-minute review, open [Junction lab](../tools/lab.html) from a **local checkout**. Keep tools/cases.js and tools/film/study.js in place. All 27 settings work offline. Replay the original multi-source session in [Trace inspector](../tools/replay.html) by selecting [demo.jsonl](../evidence/demo.jsonl).
 
 ## Native run
 
@@ -39,4 +39,4 @@ The entry point for saved runs is `python tools/acceptance.py`. To collect new m
 
 ## Refreshing artifacts
 
-Use --export on a full run to update tools/cases.js with the new offline comparisons and timing results. Review the logs under build/results before updating submission/evidence. For the submission film and single-file interactive player see the [film instructions](../tools/film/README.md). For a separate legacy WebM recording of the single-drive lab use `py -3.13 tools/record.py 192.168.249.71` with Playwright and Chromium installed, a deployed guest, no active daemon and port 8787 free. Output goes to build/BlindClock.webm. The terminal panel streams real SSH output. Timing data comes from the last full run.
+Use --export on a full run to update tools/cases.js with the new offline comparisons and timing results. Review the logs under build/results before updating evidence. See the [offline player instructions](../tools/film/README.md) to package the recorded lab and session.

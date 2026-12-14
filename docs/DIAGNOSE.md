@@ -6,12 +6,12 @@ A shuttle integration engineer has a failing feed. Is the camera clock too uncer
 |---|---|---|
 | Saved audit, Python 3.11+ | `python tools/acceptance.py` | The recorded evidence reproduces both expected successes and expected rejections. No guest is contacted. |
 | Local model, add host GCC | `python tools/diagnose.py examples/adapter.csv --min-ms 100 --max-gap-ms 600` | Each feed meets the requested lifetime and continuity checks in the supplied timeline. This example should **fail**. |
-| Recorded QNX subscriber, add host GCC | `python tools/diagnose.py examples/adapter-repaired.csv --min-ms 100 --max-gap-ms 600 --subscriber-ms 50 --folder submission/evidence/trace/repaired` | The local model passes and an independent QNX process actually observed the required expiries on the saved run. |
+| Recorded QNX subscriber, add host GCC | `python tools/diagnose.py examples/adapter-repaired.csv --min-ms 100 --max-gap-ms 600 --subscriber-ms 50 --folder evidence/trace/repaired` | The local model passes and an independent QNX process actually observed the required expiries on the saved run. |
 | Fresh QNX measurement | Use the command below with your CSV and a new folder. | Same checks on the configured guest with new scheduling and dispatch timestamps. |
 
 ## Follow object 17
 
-[Original verdict](../submission/evidence/trace/original/verdict.json) · [Repaired verdict](../submission/evidence/trace/repaired/verdict.json) · [Native observer](../examples/witness.c) · [Join and checks](../tools/witness.py)
+[Original verdict](../evidence/trace/original/verdict.json) · [Repaired verdict](../evidence/trace/repaired/verdict.json) · [Native observer](../examples/witness.c) · [Join and checks](../tools/witness.py)
 
 * In the original file, roadside sequence 1 arrives with zero precision left. Its hypothetical exact-clock gain is 750 ms. The application sees this failure immediately. Raising application priority cannot recover that lost lifetime.
 * Sequence 2 is dispatched at 100 ms and expires at 850 ms. The registered reader wakes and completes at 862 ms. This 12 ms lag meets the 50 ms budget. Sequence 3 does not arrive until 1,100 ms. The gap exceeds the 600 ms continuity limit. Investigate the producer.

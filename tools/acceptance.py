@@ -17,7 +17,7 @@ import persistent
 import witness
 import studies
 
-BASE = Path(__file__).resolve().parents[1] / 'submission/evidence'
+BASE = Path(__file__).resolve().parents[1] / 'evidence'
 
 
 def expected(label, fn, failure=''):

@@ -140,7 +140,7 @@ if __name__ == '__main__':
     parser.add_argument('--persistent', action='store_true')
     args = parser.parse_args()
     folder = args.folder or (
-        ROOT / 'build/gate' if args.guest else ROOT / 'submission/evidence/gate'
+        ROOT / 'build/gate' if args.guest else ROOT / 'evidence/gate'
     )
     if args.persistent and not args.folder:
         folder = folder.parent / 'persistent'

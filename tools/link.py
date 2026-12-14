@@ -218,7 +218,7 @@ if __name__ == '__main__':
     parser.add_argument('--folder', type=Path)
     args = parser.parse_args()
     path = args.folder or (
-        ROOT / 'build/link' if args.guest else ROOT / 'submission/evidence/link'
+        ROOT / 'build/link' if args.guest else ROOT / 'evidence/link'
     )
     if args.guest:
         capture(args.guest, path.resolve())

@@ -47,4 +47,4 @@ def analyze(folder):
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
-    print(json.dumps(analyze(gate.ROOT / 'submission/evidence/gate'), indent=2))
+    print(json.dumps(analyze(gate.ROOT / 'evidence/gate'), indent=2))

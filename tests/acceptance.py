@@ -17,7 +17,7 @@ import witness
 import link
 import json
 
-BASE = ROOT / 'submission/evidence/loss'
+BASE = ROOT / 'evidence/loss'
 
 
 class LossTests(unittest.TestCase):

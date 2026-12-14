@@ -129,7 +129,7 @@ if __name__ == '__main__':
     parser.add_argument('--combined', action='store_true')
     args = parser.parse_args()
     path = args.folder or (
-        ROOT / 'build/cadence' if args.guest else ROOT / 'submission/evidence/cadence'
+        ROOT / 'build/cadence' if args.guest else ROOT / 'evidence/cadence'
     )
     if args.combined and not args.folder:
         path = path.parent / 'combined'
