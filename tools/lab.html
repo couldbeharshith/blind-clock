@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlindClock • Junction lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17393d;font:16px/1.45 "Segoe UI",sans-serif}
+main{max-width:1260px;margin:auto;padding:0 4% 60px}
+header,nav,.line,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #bcc8c1}
+strong{font-size:23px;letter-spacing:-1px;display:flex;gap:10px;align-items:center}
+h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.05em;line-height:1.08;margin:30px 0 8px}
+h2{font-size:24px;letter-spacing:-.6px;margin:0}
+p{margin:0 0 20px;color:#486364}
+.grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(260px,1fr);gap:28px}
+#street{width:100%;display:block;border-radius:13px;background:#d9e2d3}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #abc0b8;background:white;padding:7px;border-radius:7px}
+button{background:#095b55;color:white;min-width:96px}input{accent-color:#095b55;width:100%;min-width:40px}
+nav{padding:16px 0}output,td{font-variant-numeric:tabular-nums;white-space:nowrap}
+label{display:flex;align-items:center;justify-content:space-between;margin:11px 0}
+aside{padding:6px 0}small,.key{font-size:14px}.key{flex-wrap:wrap;justify-content:flex-start;gap:16px}
+#verdict{border-radius:10px;padding:15px;background:#d9ece6;margin:18px 0 0}
+#verdict.stale{background:#ffe2c8;color:#803314}
+#verdict b{font-size:21px}#why{margin:5px 0 0;font-size:15px;color:inherit}
+section{margin-top:28px;border-top:1px solid #bcc8c1;padding-top:20px}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:10px 4px;border-bottom:1px solid #d4ddd6}
+td:first-child,th:first-child{text-align:left}tr:last-child td{font-weight:bold;color:#00645b}
+#details{padding-top:12px}svg text{font:600 16px "Segoe UI",sans-serif}
+@media(max-width:800px){.grid{display:block}aside{padding-top:22px}header small{max-width:140px;text-align:right}table{font-size:13px}main{padding:0 4% 34px}.key{font-size:12px;gap:8px}nav{gap:6px}button{min-width:65px}}
+#fleet label{gap:9px}#policy input{margin:20px 0}#policy select{max-width:100%;text-overflow:ellipsis}
+#policy p,#fleet p{margin:12px 0}header{flex-wrap:wrap}
+@media(max-width:480px){td,th{padding:7px 2px;font-size:12px}td:first-child{white-space:normal;overflow-wrap:anywhere}}
+</style>
+<main>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#07665d" stroke-width="3"><path d="M29 16A13 13 0 1 1 16 3M16 8V16L24 20"/><circle cx="25" cy="6" r="3" fill="#ec7843" stroke="none"/></svg>BlindClock</strong><a id="testbed" hidden href="/live">Live testbed</a><small id="mode">Loading QNX measurements…</small></header>
+<h1>How far off is the last report?</h1>
+<p>A van blocks the view. A cyclist brakes mid-crossing. Change the radio conditions to test what the vehicle knows.</p>
+<div class="grid"><div>
+<svg id="street" viewBox="0 0 800 500" role="img" aria-label="Top-down junction showing cyclist, last position and predicted region">
+<defs>
+<pattern id="pavers" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#bdcbbf" fill="none"/></pattern>
+<g id="tree"><circle cx="5" cy="6" r="25" fill="#456950" opacity=".23"/><circle r="25" fill="#83ae85"/><circle cx="-6" cy="-5" r="17" fill="#9ac297"/></g>
+<g id="auto"><rect width="106" height="49" rx="14" fill="#213941" opacity=".4" y="5"/><rect width="106" height="49" rx="14" fill="#fcfaf2"/><path d="M15 6H78L85 24L78 43H15L12 25Z" fill="#254950"/><rect x="24" y="5" width="40" height="39" rx="5" fill="#fff"/><path d="M101 8V17M101 32V41" stroke="#fbc66a" stroke-width="5"/></g>
+</defs>
+<rect width="800" height="460" fill="url(#pavers)"/>
+<path d="M0 0H348V85Q348 118 313 118H0ZM800 0H612V85Q612 118 647 118H800ZM0 500V398H310Q348 398 348 430V500ZM800 500V398H650Q612 398 612 430V500Z" fill="#b8d3a9"/>
+<g><use href="#tree" x="55" y="68"/><use href="#tree" x="116" y="68"/><use href="#tree" x="300" y="48"/><use href="#tree" x="672" y="60"/><use href="#tree" x="747" y="65"/><use href="#tree" x="75" y="460"/><use href="#tree" x="277" y="460"/><use href="#tree" x="725" y="470"/></g>
+<path d="M0 155H340Q385 155 385 110V0H575V110Q575 155 620 155H800V365H620Q575 365 575 410V500H385V410Q385 365 340 365H0Z" fill="#43545a"/>
+<path d="M0 244H372M598 244H800M527 0V141M527 379V500" stroke="#ebdfac" stroke-width="3" stroke-dasharray="22 14"/>
+<path d="M396 152H566M396 365H566" stroke="#e6ece6" stroke-width="31" stroke-dasharray="10 10" opacity=".66"/>
+<path d="M0 253H800V337H0Z" fill="#82dcf2" opacity=".12"/>
+<path d="M0 253H800M0 337H800" stroke="#9ad6e0" stroke-dasharray="6 6"/>
+<path d="M143 295L370 161L654 0H800V151L363 229Z" fill="#152a33" opacity=".22"/>
+<use href="#auto" x="51" y="270"/>
+<path d="M178 295H264M251 283L264 295L251 307" stroke="#e1f4f1" stroke-width="4" fill="none"/>
+<g transform="translate(222 169)"><rect rx="10" width="149" height="65" fill="#1e303c"/><rect rx="10" y="-5" width="149" height="65" fill="#e8aa56"/><rect x="7" y="1" width="99" height="53" rx="5" fill="#ffcc7e"/><path d="M114 0H129L135 26L129 54H114Z" fill="#293e42"/><text x="20" y="33" fill="#543618">Parked van</text></g>
+<path d="M480 0V500" stroke="#ffffff" stroke-opacity=".35" stroke-dasharray="3 5"/>
+<circle id="disk" cx="480" fill-opacity=".32" stroke-width="3"/>
+<g id="old"><circle r="10" stroke="#ffc28a" stroke-width="4" fill="#5a3825"/><path d="M12 0H78" stroke="#ffc28a"/><rect x="78" y="-15" width="116" height="30" rx="6" fill="#ffe3c5"/><text x="89" y="5" fill="#6d360d">Last report</text></g>
+<g id="bike"><path d="M0 -18V18M-10 7H10" stroke="#102e37" stroke-width="6" stroke-linecap="round"/><rect x="-10" y="-8" width="20" height="13" rx="5" fill="#63e1de"/><circle r="7" fill="#fff" stroke="#114150" stroke-width="2"/><path d="M-13 0H-65" stroke="white"/><rect x="-147" y="-15" width="82" height="30" rx="6" fill="white"/><text x="-134" y="5" fill="#17393d">Cyclist</text></g>
+<rect x="18" y="16" width="223" height="52" rx="9" fill="#163a40"/><text id="error" x="35" y="48" fill="#fff"/>
+<path d="M655 322V314M655 318H775M775 322V314" stroke="#fff" stroke-width="2"/><text x="702" y="306" fill="white">5 m</text>
+</svg>
+<nav><button id="play">Play</button><input id="seek" type="range" aria-label="Scenario time" min="0" value="0"><output id="time"></output></nav>
+<div class="key"><span>◉ Last received position</span><span>● Actual cyclist</span><span id="region"></span></div>
+</div>
+<aside><h2>Radio conditions</h2>
+<label>Packet delay<select id="lag"><option>100 ms</option><option selected>400 ms</option><option>800 ms</option></select></label>
+<label>Clock ahead<select id="clock"><option>0 ms</option><option selected>100 ms</option><option>400 ms</option></select></label>
+<label>Outage at 1.6 s<select id="outage"><option>0 ms</option><option selected>800 ms</option><option>1600 ms</option></select></label>
+<div id="verdict" aria-live="polite"><b id="life"></b><p id="why"></p></div>
+<div id="details"></div>
+</aside></div>
+<section><h2>What happens on a recorded drive?</h2>
+<p>Atlanta · Peachtree Street, vehicle 352. Same settings, with the outage repeated every five seconds.</p>
+<table><thead><tr><th>Method</th><th>Predictions</th><th>Withheld</th><th>Error &gt; 2 m</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="paired"></p><p id="note"></p>
+<details><summary>How to read the experiment</summary>
+<p>The animation is synthetic. Recorded data from <a href="https://doi.org/10.21949/1504477">US DOT FHWA, NGSIM (2016)</a>, Peachtree vehicle 352, extracted and transformed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. The table uses a separate US DOT NGSIM vehicle track sampled every 100 ms. All methods receive the same delayed positions. Velocity is estimated from the last 300 ms at capture. The fixed predictor trusts the sender clock and stops after 500 ms of apparent age. BlindClock allows an offset of either sign up to the selected skew. The injected clock runs fast by that amount.</p>
+<p>Errors count only issued predictions. Withheld points are unknown. Disk containment includes expired reports. No control decisions or safety guarantees. The midpoint gain is hypothetical. A smaller actual clock error may recover a different amount of time.</p></details>
+</section>
+<section id="fleet">
+<h2>Which timing faults change the result?</h2>
+<p>1,600 vehicle windows · Four sites · Recorded QNX runs · Independent of the controls above</p>
+<div style="display:flex;gap:15px;flex-wrap:wrap">
+<label>Site<select id="site"><option value="">All four sites</option><option value="peachtree">Peachtree</option><option value="lankershim">Lankershim</option><option value="us-101">US 101</option><option value="i-80">I-80</option></select></label>
+<label>Compare with<select id="baseline"><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option><option value="hold">Hold last</option><option value="exact_clock">Exact clock*</option></select></label>
+<label>Clock offset<select id="bias"><option value="">All offsets</option><option value="-400">−400 ms</option><option value="-100">−100 ms</option><option value="0">0 ms</option><option value="100">+100 ms</option><option value="400">+400 ms</option></select></label>
+<label>Delay<select id="delay"><option value="">All delays</option><option value="100">100 ms</option><option value="400">400 ms</option><option value="800">800 ms</option></select></label>
+<label>Outage<select id="drop"><option value="">All outages</option><option value="0">None</option><option value="800">800 ms</option><option value="1600">1600 ms</option></select></label>
+</div>
+<p id="paircount"></p>
+<table><thead><tr><th>Method</th><th>Issued</th><th>Coverage</th><th>Paired errors</th></tr></thead><tbody id="compare"></tbody></table>
+<p id="escapes"></p>
+<details><summary>Why compare only shared predictions?</summary>
+<p>Withholding difficult predictions can reduce error counts. Paired errors count distances over two metres only where both methods issued estimates. Coverage uses every opportunity. No shared frames means no paired comparison.</p>
+<p>These are repeated ten-second windows with injected timing faults. BlindClock receives a clock bound equal to the absolute offset. Velocity and acceleration use a 500 ms cutoff. *Exact clock gives velocity the true age as a diagnostic. It has an information advantage.</p>
+<p>Adapted from <a href="https://doi.org/10.21949/1504477">US DOT FHWA NGSIM</a>, under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></details>
+</section>
+<section id="policy">
+<h2>Would a fixed timeout work just as well?</h2>
+<p>Peachtree, Atlanta · Use identical position estimates. Only the rule for withholding them changes. Pick a timeout, then compare on 200 vehicles set aside from timeout selection.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<select id="bound" aria-label="Clock bound"><option value="400">One ±400 ms bound</option><option value="-1">Bound equals injected offset magnitude</option></select>
+<button id="match">Closest training coverage</button>
+<output id="chosen"></output>
+</div>
+<input type="range" id="threshold" aria-label="Fixed timeout in milliseconds" min="0" max="2000" step="50">
+<table><thead><tr><th>Rule</th><th>Coverage</th><th>Errors &gt; 2 m</th><th>Error rate</th></tr></thead><tbody id="ablation"></tbody></table>
+<p id="uncertainty"></p>
+<details><summary>How did you choose the timeout?</summary>
+<p>We tried 41 midpoint age thresholds from 0 to 2 seconds. We selected the one closest to BlindClock’s coverage on the other 200 vehicles. The two rules can withhold different frames. Error rate divides large errors by issued predictions. The interval resamples whole vehicles, 2,000 times, holding the chosen timeout fixed.</p>
+</details></section>
+<section><div class="line"><h2>What if the CPU is busy?</h2><select id="trial" aria-label="Timing trial"><option>Run 1</option><option>Run 2</option><option>Run 3</option></select></div>
+<p>Measured on QNX 8.0 · one virtual CPU · 2,000 reads per row · 128 source slots. Lower is faster.</p>
+<table><thead><tr><th>Client</th><th>Median</th><th>99th percentile</th><th>Slowest</th></tr></thead><tbody id="timing"></tbody></table>
+<p>Only the reader priority changes between the two busy trials. The CPU worker stays at the default priority. Each measurement includes message passing, evaluation and reply. VM observations cannot establish a deadline guarantee.</p>
+</section></main>
+<script src="cases.js"></script>
+<script src="film/study.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+function timing(){
+ const runs=window.timings[$('trial').selectedIndex]
+ const max=Math.max(...runs.map(r=>r[1]))
+ $('timing').innerHTML=runs.map((r,i)=>'<tr><td>'+['Idle · default','Busy · default','Busy · priority +1'][i]+'</td>'+r.map((v,j)=>'<td style="background:'+(j===1?'linear-gradient(to right,#c6e1d7 '+(100*v/max)+'%,transparent 0)':'none')+'">'+(v/1e6).toFixed(3)+' ms</td>').join('')+'</tr>').join('')
+}
+$('trial').onchange=timing
+if(window.timings)timing()
+let frames=[],timer,request=0
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function show(i){
+ const [t,y,last,cv,mid,r,left,gain,entry,flags,age]=frames[i]
+ $('seek').value=i
+ $('time').textContent=(t/1000).toFixed(2)+' s'
+ for(const [id,pos] of [['bike',y],['old',last]])$(id).setAttribute('transform','translate(480 '+(295-24*pos)+')')
+ const disk=$('disk'),color=left?'#65f6ce':'#ffae68'
+ for(const [k,v] of Object.entries({cy:295-24*mid,r:24*r,fill:color,stroke:color}))disk.setAttribute(k,v)
+ $('region').textContent='◯ '+r.toFixed(2)+' m reachable radius'
+ $('error').textContent='Last point off by '+Math.abs(y-last).toFixed(2)+' m'
+ $('verdict').className=left?'':'stale'
+ $('life').textContent=left?left+' ms of precision left':'Precision expired'
+ $('why').textContent=(flags&16?'Radio silent. ':flags&32?'Clock uncertainty alone exceeds the budget. ':!left?'Outside the precision policy. ':'Within the 2 m budget. ')+(entry<0?'No predicted entry within 2 s.':entry===0?'Possible lane overlap now.':'Possible lane entry in '+entry+'–'+(entry+50)+' ms.')
+ $('details').innerHTML='Actual age <b>'+age+' ms</b><br>Exact midpoint gain <b>+'+gain+' ms</b><br>Projected center error <b>'+Math.abs(y-mid).toFixed(2)+' m</b>'
+}
+async function update(){
+ stop()
+ const id=++request
+ const idx=['lag','clock','outage'].map(k=>$(k).selectedIndex)
+ const n=9*idx[0]+3*idx[1]+idx[2]
+ $('mode').textContent='Computing…'
+ $('play').disabled=$('seek').disabled=true
+ try{
+ const [a,b]=window.connected?await (await fetch('/run/'+['lag','clock','outage'].map(k=>parseInt($(k).value)).join('/'))).json():[window.cases.crossing[n],window.cases.city[n]]
+ if(id!==request)return
+ frames=a.frames
+ $('seek').max=frames.length-1
+ show(frames.findIndex(f=>f[0]===2000))
+ $('scores').innerHTML=['Last position','Velocity + 500 ms cutoff','BlindClock'].map((s,i)=>'<tr><td>'+s+'</td><td>'+b.used[i]+'</td><td>'+(b.n-b.used[i])+'</td><td>'+(b.used[i]?b.miss[i]:'—')+'</td></tr>').join('')
+ $('paired').textContent=b.paired[0]?'On the same '+b.paired[0]+' frames, velocity exceeded 2 m error '+b.paired[1]+' times and BlindClock '+b.paired[2]+' times.':'No shared predictions in this scenario.'
+ $('note').textContent=b.outside+' of '+b.n+' reference points fell outside the predicted disk. Mean radius '+b.meanRadius.toFixed(2)+' m.'
+ $('mode').textContent=window.connected?'QNX 8.0 · Live computation':'QNX 8.0 · Recorded results'
+ $('play').disabled=$('seek').disabled=false
+ }catch(e){if(id===request){$('mode').textContent='Results unavailable · check guest or cases.js';$('scores').replaceChildren();$('note').textContent=$('paired').textContent='';$('life').textContent='No result';$('why').textContent=$('details').textContent='';$('street').style.visibility='hidden'}return}
+ $('street').style.visibility='visible'
+}
+$('seek').oninput=()=>{stop();show(+$('seek').value)}
+$('play').onclick=()=>{
+ if(timer)return stop()
+ if(+$('seek').value===frames.length-1)show(0)
+ $('play').textContent='Pause'
+ timer=setInterval(()=>{const i=+$('seek').value+1;if(i<frames.length)show(i);if(i>=frames.length-1)stop()},50)
+}
+document.querySelectorAll('aside select').forEach(s=>s.onchange=update)
+update()
+function policy(reset){
+ const record=window.study.audit[$('bound').value]
+ if(reset)$('threshold').value=record.cutoff
+ const cut=+$('threshold').value
+ $('chosen').textContent=cut+' ms'
+ const pct=v=>(v*100).toFixed(2)+'%'
+ $('ablation').innerHTML=[cut,-1].map(c=>{
+  const [n,issued,miss]=record.curve[c]
+  return '<tr><td>'+(c<0?'BlindClock':'Fixed')+'</td><td>'+pct(issued/n)+'</td><td>'+miss.toLocaleString('en-US')+'</td><td>'+(issued?pct(miss/issued):'—')+'</td></tr>'
+ }).join('')
+ $('uncertainty').textContent=cut===record.cutoff?
+  'Fixed minus BlindClock error rate · 95% bootstrap interval from '+record.interval[0]+' to '+record.interval[1]+' percentage points. Positive values favor BlindClock.':
+  'Exploring manually. Choose Closest training coverage to restore the preselected '+record.cutoff+' ms threshold.'
+}
+$('bound').onchange=$('match').onclick=()=>policy(true)
+$('threshold').oninput=()=>policy(false)
+policy(true)
+function compareFleet(){
+ const selected=window.study.rows.filter(r=>(!$('site').value||r.site===$('site').value)&&[['skew','bias'],['outage','drop'],['delay','delay']].every(([k,id])=>!$(id).value||r[k]===+$(id).value))
+ const sum=(k,m=$('baseline').value)=>selected.reduce((v,r)=>v+(r.method===m?r[k]:0),0)
+ const n=sum('n'),paired=sum('paired'),fmt=x=>x.toLocaleString('en-US')
+ $('paircount').textContent=fmt(n)+' opportunities · '+(paired?fmt(paired)+' shared predictions · Errors over 2 m':'No shared predictions')
+ $('compare').innerHTML=[$('baseline').value,'blindclock'].map((m,i)=>{
+  const count=sum('issued',m),label=i?'BlindClock':$('baseline').selectedOptions[0].text
+  const errors=paired?fmt(sum(i?'bc_miss':'baseline_miss')):'—'
+  return '<tr><td>'+label+'</td><td>'+fmt(count)+'</td><td>'+(100*count/n).toFixed(1)+'%</td><td>'+errors+'</td></tr>'
+ }).join('')
+ $('escapes').textContent=sum('issued','blindclock')?fmt(sum('live_outside'))+' recorded positions outside an unexpired disk.':'No BlindClock estimates met the precision and age limits.'
+}
+document.querySelectorAll('#fleet select').forEach(e=>e.onchange=compareFleet)
+compareFleet()
+if(window.connected)document.getElementById('testbed').hidden=false
+</script></html>

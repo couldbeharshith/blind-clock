@@ -1,0 +1,8 @@
+trial normal 6012947 6012948 6041622
+client priority=10 policy=2
+READ n=2000 tracks=32 sources=4 ns p50=5015235 p99=9778734 max=10319106 at_least_20ms=0
+Daemon counters: pulses=690 max_gap_ms=25
+trial priority 6062099 6062100 6090774
+client priority=11 policy=2
+READ n=2000 tracks=32 sources=4 ns p50=103151 p99=229455 max=897513 at_least_20ms=0
+Daemon counters: pulses=145 max_gap_ms=24

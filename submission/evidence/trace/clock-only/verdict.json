@@ -1,0 +1,222 @@
+{
+  "passed": false,
+  "scope": "model and QNX subscriber",
+  "sha256": "dfb229bc0a7d8b625a68c861afc1499ee6d39b2e49c51f278ddc4e77dff463b9",
+  "reports": 6,
+  "streams": 2,
+  "until_ms": 1100,
+  "min_ms": 100,
+  "max_gap_ms": 600,
+  "native_read_lag_ms": 9,
+  "first": {
+    "object": 23,
+    "source": 3,
+    "sequence": 2,
+    "reason": "arrival_gap",
+    "deadline_ms": 800,
+    "observed_ms": 1000,
+    "gap_ms": 800
+  },
+  "violations": [
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 2,
+      "reason": "arrival_gap",
+      "deadline_ms": 800,
+      "observed_ms": 1000,
+      "gap_ms": 800
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 2,
+      "reason": "precision_expired",
+      "deadline_ms": 950,
+      "observed_ms": 1000,
+      "uncovered_ms": 50
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 2,
+      "reason": "arrival_gap",
+      "deadline_ms": 700,
+      "observed_ms": 1100,
+      "gap_ms": 1000
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 2,
+      "reason": "precision_expired",
+      "deadline_ms": 850,
+      "observed_ms": 1100,
+      "uncovered_ms": 250
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 2,
+      "reason": "native_gap",
+      "deadline_ms": 700,
+      "observed_ms": 1100
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 2,
+      "reason": "native_precision_gap",
+      "deadline_ms": 850,
+      "observed_ms": 1100
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 2,
+      "reason": "native_gap",
+      "deadline_ms": 800,
+      "observed_ms": 1000
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 2,
+      "reason": "native_precision_gap",
+      "deadline_ms": 950,
+      "observed_ms": 1000
+    }
+  ],
+  "checks": {
+    "scheduled_gap": {
+      "status": "fail",
+      "maximum_ms": 1000,
+      "pairs": 4
+    },
+    "final_silence": {
+      "maximum_ms": 100,
+      "extra_tail_ms": 0,
+      "status": "pass"
+    },
+    "first_source_delay": {
+      "maximum_ms": 0,
+      "status": "pass"
+    },
+    "model_precision": {
+      "status": "fail",
+      "minimum_ms": 750
+    },
+    "dispatch_gap": {
+      "status": "fail",
+      "maximum_ms": 1000,
+      "pairs": 4
+    },
+    "native_precision": {
+      "status": "fail",
+      "minimum_ms": 750
+    },
+    "subscriber": {
+      "status": "pass",
+      "maximum_ms": 9
+    }
+  },
+  "subscriber_limit_ms": 50,
+  "timeline": [
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 1,
+      "scheduled_ms": 0,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 1,
+      "native_remaining_ms": 750,
+      "deadline_ms": 751,
+      "next_dispatch_ms": 100,
+      "status": "replaced"
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 1,
+      "scheduled_ms": 0,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 1,
+      "native_remaining_ms": 750,
+      "deadline_ms": 751,
+      "next_dispatch_ms": 200,
+      "status": "replaced"
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 2,
+      "scheduled_ms": 100,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 100,
+      "native_remaining_ms": 750,
+      "deadline_ms": 850,
+      "next_dispatch_ms": 1100,
+      "wake_ms": 859,
+      "read_ms": 859,
+      "completed_ms": 859,
+      "lag_ms": 9,
+      "reasons": 18,
+      "radius_m": 0.375,
+      "status": "observed"
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 2,
+      "scheduled_ms": 200,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 200,
+      "native_remaining_ms": 750,
+      "deadline_ms": 950,
+      "next_dispatch_ms": 1000,
+      "wake_ms": 959,
+      "read_ms": 959,
+      "completed_ms": 959,
+      "lag_ms": 9,
+      "reasons": 18,
+      "radius_m": 0.25,
+      "status": "observed"
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 3,
+      "scheduled_ms": 1000,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 1000,
+      "native_remaining_ms": 750,
+      "deadline_ms": 1750,
+      "next_dispatch_ms": null,
+      "wake_ms": 1759,
+      "read_ms": 1759,
+      "completed_ms": 1759,
+      "lag_ms": 9,
+      "reasons": 18,
+      "radius_m": 0.25,
+      "status": "observed"
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 3,
+      "scheduled_ms": 1100,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 1100,
+      "native_remaining_ms": 750,
+      "deadline_ms": 1850,
+      "next_dispatch_ms": null,
+      "wake_ms": 1859,
+      "read_ms": 1859,
+      "completed_ms": 1859,
+      "lag_ms": 9,
+      "reasons": 18,
+      "radius_m": 0.375,
+      "status": "observed"
+    }
+  ]
+}

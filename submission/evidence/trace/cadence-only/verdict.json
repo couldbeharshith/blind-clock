@@ -1,0 +1,203 @@
+{
+  "passed": false,
+  "scope": "model and QNX subscriber",
+  "sha256": "12373ce800e3270c9c286812e6276a0f7297c77c4cca2416398aa80e1b54c486",
+  "reports": 8,
+  "streams": 2,
+  "until_ms": 1100,
+  "min_ms": 100,
+  "max_gap_ms": 600,
+  "native_read_lag_ms": 19,
+  "first": {
+    "object": 17,
+    "source": 3,
+    "sequence": 1,
+    "reason": "insufficient_lifetime",
+    "deadline_ms": 0,
+    "observed_ms": 0,
+    "remaining_ms": 0,
+    "midpoint_gain_ms": 750,
+    "residual_ms": 0,
+    "action": "investigate clock bound"
+  },
+  "violations": [
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 1,
+      "reason": "insufficient_lifetime",
+      "deadline_ms": 0,
+      "observed_ms": 0,
+      "remaining_ms": 0,
+      "midpoint_gain_ms": 750,
+      "residual_ms": 0,
+      "action": "investigate clock bound"
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 1,
+      "reason": "native_precision_gap",
+      "deadline_ms": 1,
+      "observed_ms": 100
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 1,
+      "reason": "native_lifetime",
+      "deadline_ms": 1,
+      "observed_ms": 1
+    }
+  ],
+  "checks": {
+    "scheduled_gap": {
+      "status": "pass",
+      "maximum_ms": 500,
+      "pairs": 6
+    },
+    "final_silence": {
+      "maximum_ms": 100,
+      "extra_tail_ms": 0,
+      "status": "pass"
+    },
+    "first_source_delay": {
+      "maximum_ms": 0,
+      "status": "pass"
+    },
+    "model_precision": {
+      "status": "fail",
+      "minimum_ms": 0
+    },
+    "dispatch_gap": {
+      "status": "pass",
+      "maximum_ms": 500,
+      "pairs": 6
+    },
+    "native_precision": {
+      "status": "fail",
+      "minimum_ms": 0
+    },
+    "subscriber": {
+      "status": "pass",
+      "maximum_ms": 19
+    }
+  },
+  "subscriber_limit_ms": 50,
+  "timeline": [
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 1,
+      "scheduled_ms": 0,
+      "model_remaining_ms": 0,
+      "dispatch_ms": 1,
+      "native_remaining_ms": 0,
+      "deadline_ms": 1,
+      "next_dispatch_ms": 100,
+      "wake_ms": 1,
+      "read_ms": 1,
+      "completed_ms": 1,
+      "lag_ms": 0,
+      "reasons": 34,
+      "radius_m": 2.25,
+      "status": "observed"
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 1,
+      "scheduled_ms": 0,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 1,
+      "native_remaining_ms": 750,
+      "deadline_ms": 751,
+      "next_dispatch_ms": 200,
+      "status": "replaced"
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 2,
+      "scheduled_ms": 100,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 100,
+      "native_remaining_ms": 750,
+      "deadline_ms": 850,
+      "next_dispatch_ms": 600,
+      "status": "replaced"
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 2,
+      "scheduled_ms": 200,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 200,
+      "native_remaining_ms": 750,
+      "deadline_ms": 950,
+      "next_dispatch_ms": 600,
+      "status": "replaced"
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 3,
+      "scheduled_ms": 600,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 600,
+      "native_remaining_ms": 750,
+      "deadline_ms": 1350,
+      "next_dispatch_ms": 1100,
+      "status": "replaced"
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 3,
+      "scheduled_ms": 600,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 600,
+      "native_remaining_ms": 750,
+      "deadline_ms": 1350,
+      "next_dispatch_ms": 1000,
+      "status": "replaced"
+    },
+    {
+      "object": 23,
+      "source": 3,
+      "sequence": 4,
+      "scheduled_ms": 1000,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 1000,
+      "native_remaining_ms": 750,
+      "deadline_ms": 1750,
+      "next_dispatch_ms": null,
+      "wake_ms": 1769,
+      "read_ms": 1769,
+      "completed_ms": 1769,
+      "lag_ms": 19,
+      "reasons": 18,
+      "radius_m": 0.25,
+      "status": "observed"
+    },
+    {
+      "object": 17,
+      "source": 3,
+      "sequence": 4,
+      "scheduled_ms": 1100,
+      "model_remaining_ms": 750,
+      "dispatch_ms": 1100,
+      "native_remaining_ms": 750,
+      "deadline_ms": 1850,
+      "next_dispatch_ms": null,
+      "wake_ms": 1869,
+      "read_ms": 1869,
+      "completed_ms": 1869,
+      "lag_ms": 19,
+      "reasons": 18,
+      "radius_m": 0.375,
+      "status": "observed"
+    }
+  ]
+}

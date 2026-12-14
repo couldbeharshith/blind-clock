@@ -1,0 +1,4 @@
+rule,cut,train_issued,test_n,test_issued,errors,escapes
+ms,200,137600,807000,137600,14918,562
+cm,5,1007,807000,763,59,18
+blindclock,0,71196,807000,73453,188,421

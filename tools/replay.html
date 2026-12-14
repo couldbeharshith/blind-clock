@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlindClock • Trace inspector</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#e8eeee;--muted:#a2b2b8;--line:#2b393f;--mint:#76efd2;--amber:#ffc074;--panel:#111d23}
+body{margin:0;background:#0a1319;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:0 4% 40px}
+header,.row,.controls,.key{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+strong{font-size:21px;letter-spacing:-.6px}header svg{width:35px;color:var(--mint)}
+small,.tag,dt,button,summary{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
+small,dt,.tag{text-transform:uppercase}
+button{background:var(--panel);border:1px solid #445761;color:var(--ink);padding:10px 16px;border-radius:7px;cursor:pointer}
+button:enabled:hover{border-color:var(--mint)}
+button:disabled{opacity:.5;cursor:default}
+#open{margin-left:auto;color:#062621;background:var(--mint);border:0}
+.row{justify-content:space-between;margin:28px 0 20px}
+h1,h2,p,dd,dl{margin:0}h1{font-size:clamp(25px,3vw,38px);font-weight:550;letter-spacing:-1px}
+h2{font-size:17px;font-weight:550}p,summary{color:var(--muted)}
+.tag{padding:6px 12px;border-radius:5px;background:#23343a;color:var(--mint)}
+.warn{color:var(--amber)}
+section,aside,.controls,dl{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px}
+section,aside{padding:20px;min-width:0}
+canvas{display:block;width:100%;margin:20px 0 12px}
+.key{font-size:12px;color:var(--muted)}
+.key span:before{content:'';display:inline-block;width:9px;height:9px;background:currentColor;margin-right:6px;border-radius:2px}
+.controls{margin:16px 0;padding:14px;gap:10px}
+input{accent-color:var(--mint);flex:1;min-width:100px}
+dl{display:grid;grid-template-columns:repeat(4,1fr);padding:18px;gap:16px}
+dd{font:22px/1.6 ui-monospace,monospace}
+article{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}
+article div{display:flex;justify-content:space-between;gap:8px}
+article p{font:13px/1.7 ui-monospace,monospace;margin:5px 0}
+aside>p{margin-top:16px}
+meter{width:100%;height:9px;accent-color:var(--mint)}
+details{margin-top:20px}summary{cursor:pointer}details p{max-width:75ch;margin-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}header small{display:none}section,aside{padding:14px}.controls input{order:5;flex-basis:100%}}
+</style>
+<main>
+<header><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-dasharray="76 5 5 5 5 11"/><path d="M20 8v12l9 6"/></svg>
+<strong>BlindClock</strong><small> / &nbsp; Trace inspector</small>
+<button id="open">Open trace ↗</button><input type="file" id="file" hidden accept=".jsonl,.txt"></header>
+<div class="row"><div><small id="event">Junction 01 &nbsp; / &nbsp; Cooperative perception</small><h1 id="title">Waiting for a QNX trace</h1></div><span class="tag" id="status">Offline</span></div>
+<div class="grid">
+<section><h2>Reachable space</h2>
+<canvas id="map" width="1280" height="700" aria-label="Plan view of the watch corridor and reachable disks"></canvas>
+<div class="key"><span style="color:var(--mint)">Usable disk</span><span class="warn">Expired disk</span><span style="color:#90abff">Watch corridor</span><span>Hatched · unknown</span></div>
+</section>
+<aside><h2>Decision queue</h2><div id="cards"><article>Load <b>trace.jsonl</b> from the capture directory.</article><p>Use the timeline to inspect a source’s age, uncertainty and remaining validity at each event.</p></div></aside>
+</div>
+<div class="controls"><button id="prev" disabled aria-label="Previous event">←</button><button id="play" disabled>Play</button><button id="next" disabled aria-label="Next event">→</button><input type="range" min="0" max="0" value="0" disabled id="seek" aria-label="Event"><small id="time">0 / 0</small></div>
+<dl><div><dt>Timer pulses</dt><dd id="pulses">—</dd></div><div><dt>Longest gap</dt><dd id="gap">—</dd></div><div><dt>Idle expiries</dt><dd id="expiredIdle">—</dd></div><div><dt>Skipped reports</dt><dd id="skipped">—</dd></div></dl>
+<details><summary>Reading a frame</summary><p>Each step is one recorded service reply. Playback advances one event per second. The elapsed time label uses the target clock. Each hatched cell is unknown. An expired disk is a retained possibility. No cell indicates free road.</p>
+<p>The corridor covers 20 m ahead and 1.75 m on either side. Entry gives the start of the first 50 ms bin with a possible intersection. Disk meters compare radius with the source’s precision budget. The clock diagnostic recomputes remaining validity assuming exact capture at the current interval midpoint. It never extends actual validity. The service can expire a source sooner due to silence, age or low confidence.</p></details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels=['Missing source','Expired','Conflict','Sequence gap','Silent','Clock limit','Low confidence','Near overlap','Approaching'];
+let frames=[],index=0,timer;
+function draw(f){
+ const c=$('map').getContext('2d');
+ c.fillStyle='#0b151b';c.fillRect(0,0,1280,700);
+ c.font='20px monospace';c.fillStyle='#a2b2b8';
+ for(let x=0;x<=28;x+=4)c.fillText((x-4)+' m',x*40+6,680);
+ c.fillStyle='#243253';c.fillRect(160,250,800,140);
+ c.save();c.beginPath();c.rect(0,0,1280,640);c.clip();
+ for(let y=0;y<16;y++)for(let x=0;x<32;x++){
+   const a=x*40,b=(15-y)*40;
+   if(f && (f.possible[y]>>>x)&1){c.fillStyle='#60899966';c.fillRect(a,b,40,40)}
+   c.strokeStyle='#253742';c.lineWidth=1;c.strokeRect(a,b,40,40);
+   if(!f || (f.unknown[y]>>>x)&1){
+    c.strokeStyle='#40515c77';c.beginPath();c.moveTo(a,b+40);c.lineTo(a+40,b);c.stroke()
+   }
+ }
+ c.strokeStyle='#90abff';c.lineWidth=2;c.strokeRect(160,250,800,140);
+ c.setLineDash([16,12]);c.beginPath();c.moveTo(160,320);c.lineTo(960,320);c.stroke();c.setLineDash([]);
+ c.fillStyle='#d6e2ff';c.fillText('20 m  →',178,288);
+ c.fillStyle='#e8eeee';c.beginPath();c.moveTo(147,320);c.lineTo(93,299);c.lineTo(103,320);c.lineTo(93,341);c.fill();
+ for(const t of f?.tracks||[]){
+  for(const d of t.disks){
+   const x=160+d.x*40,y=320-d.y*40,color=d.left?'#76efd2':'#ffc074';
+   c.strokeStyle=color;c.fillStyle=color+'26';c.lineWidth=3;
+   c.beginPath();c.arc(x,y,Math.max(1,d.r*40),0,Math.PI*2);c.fill();c.stroke();
+   c.fillStyle=color;c.fillRect(x-4,y-4,8,8);
+   c.fillText('#'+t.id,x+12,y-12);
+  }
+ }
+ c.restore()
+}
+function render(i){
+ const f=frames[i];index=i;
+ $('title').textContent=f.event;$('event').textContent='Event '+(i+1)+' / '+f.result;
+ $('status').textContent=f.degraded?'Perception degraded':'Sources current';
+ $('status').className=f.degraded?'tag warn':'tag';
+ $('seek').value=i;$('time').textContent=(i+1)+' / '+frames.length+' · +'+(f.time-frames[0].time)+' ms';
+ $('prev').disabled=!i;$('next').disabled=i===frames.length-1;
+ for(const k of ['pulses','gap','expiredIdle','skipped'])$(k).textContent=f[k]+(k==='gap'?' ms':'');
+ draw(f);
+ $('cards').replaceChildren();
+ const add=(p,tag,text)=>{const el=document.createElement(tag);el.textContent=text;p.append(el);return el};
+ if(!f.tracks.length)add($('cards'),'article','No reports · all cells unknown');
+ for(const t of f.tracks){
+  const el=add($('cards'),'article','');
+  const head=add(el,'div','');add(head,'b','Object '+t.id);add(head,'small','Priority '+t.priority);
+  add(el,'p',t.entry<0?'No intersection in 2 s':'Possible entry · '+t.entry+'–'+(t.entry+50)+' ms');
+  add(el,'small',labels.filter((_,k)=>t.flags&(1<<k)).join(' / ')).className='warn';
+  for(const d of t.disks){
+   const row=add(el,'div','');row.style.marginTop='14px';add(row,'b',d.source+' · '+d.seq);
+   add(row,'b',d.left?d.left+' ms left':'Expired').style.color=d.left?'#76efd2':'#ffc074';
+   add(el,'p','Age '+d.age.join('–')+' ms · lag '+d.latency.join('–')+' ms');
+   add(el,'p','Radius '+d.r.toFixed(2)+' / '+d.budget.toFixed(2)+' m');
+   if(d.syncGain>0)add(el,'p','Exact midpoint clock · +'+d.syncGain+' ms').className='warn';
+   const m=add(el,'meter','');m.max=d.budget;m.value=d.r;m.setAttribute('aria-label','Radius versus budget')
+  }
+ }
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ stop();
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>5e6)throw Error();
+  const data=(await file.text()).trim().split(/\r?\n/).map(line=>JSON.parse(line));
+  for(const f of data){
+   if(!Array.isArray(f.tracks)||f.tracks.length>32||f.unknown.length!==16||f.possible.length!==16||!Number.isFinite(f.time))throw Error();
+   for(const t of f.tracks){
+    if(!Array.isArray(t.disks)||t.disks.length>4)throw Error();
+    for(const d of t.disks)if(![d.x,d.y,d.r,d.budget].every(Number.isFinite)||d.r<0||!Array.isArray(d.age)||!Array.isArray(d.latency))throw Error()
+   }
+  }
+  frames=data;$('seek').max=frames.length-1;$('seek').disabled=$('play').disabled=false;render(0)
+ }catch{alert('Choose a valid BlindClock JSONL trace up to 5 MB.')}
+ e.target.value=''
+};
+$('seek').oninput=e=>{stop();render(+e.target.value)};
+$('prev').onclick=()=>{stop();render(index-1)};
+$('next').onclick=()=>{stop();render(index+1)};
+$('play').onclick=()=>{
+ if(timer)return stop();
+ if(index===frames.length-1)render(0);
+ $('play').textContent='Pause';
+ timer=setInterval(()=>{if(index<frames.length-1)render(index+1);if(index===frames.length-1)stop()},1000)
+};
+draw();
+</script>
+</html>

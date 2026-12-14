@@ -1,0 +1,7 @@
+loss,rule,episodes,longest_ms,attention_changes,earliest_changes,attention_correct,earliest_correct,different
+0,hold,70,400,5,5,193,193,0
+0,drop,203,7400,67,60,1343,1352,25
+0,retain,203,7400,67,60,1343,1352,25
+1,hold,48,400,3,3,91,91,0
+1,drop,203,4100,52,43,735,741,17
+1,retain,332,7400,122,86,1138,1164,150

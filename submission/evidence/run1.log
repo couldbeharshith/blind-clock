@@ -1,0 +1,32 @@
+QNX bcvm 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+PASS joint intersection, retirement, recovery
+PASS model: ordering, uncertainty, fusion, containment
+PASS IPC: registered notification and corridor change
+PASS IPC: framing, pulses, autonomous expiry, duplicate rejection
+PASS producer exit, idle expiry, retained occupancy, recovery. pulses=70 longest_gap_ms=21
+Single reader
+client priority=10 policy=2
+READ n=2000 tracks=32 sources=4 ns p50=102790 p99=260603 max=1059754 at_least_20ms=0
+Daemon counters: pulses=62 max_gap_ms=21
+CPU competition: normal
+client priority=10 policy=2
+READ n=2000 tracks=32 sources=4 ns p50=5013132 p99=9885031 max=10364270 at_least_20ms=0
+Daemon counters: pulses=696 max_gap_ms=29
+CPU competition: priority
+client priority=11 policy=2
+READ n=2000 tracks=32 sources=4 ns p50=90488 p99=305674 max=1083649 at_least_20ms=0
+Daemon counters: pulses=147 max_gap_ms=24
+blindclock.v2 ready, 20 ms pulse interval
+Terminated
+blindclock.v2 ready, 20 ms pulse interval
+Terminated
+blindclock.v2 ready, 20 ms pulse interval
+Terminated
+blindclock.v2 ready, 20 ms pulse interval
+Terminated
+blindclock.v2 ready, 20 ms pulse interval
+Terminated
+Terminated
+blindclock.v2 ready, 20 ms pulse interval
+Terminated
+Terminated

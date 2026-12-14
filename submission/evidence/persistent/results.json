@@ -1,0 +1,242 @@
+{
+  "i-80": {
+    "retain": [
+      {
+        "horizon": 900,
+        "windows": 687,
+        "negative": 12706,
+        "false": 613,
+        "episodes": 113,
+        "longest_ms": 2000,
+        "events": 43,
+        "missed": 2,
+        "lead_sum": 74100,
+        "at_start": 17
+      },
+      {
+        "horizon": 2000,
+        "windows": 687,
+        "negative": 12706,
+        "false": 1965,
+        "episodes": 227,
+        "longest_ms": 2000,
+        "events": 43,
+        "missed": 0,
+        "lead_sum": 86000,
+        "at_start": 43
+      }
+    ],
+    "drop": [
+      {
+        "horizon": 2000,
+        "windows": 687,
+        "negative": 12706,
+        "false": 389,
+        "episodes": 93,
+        "longest_ms": 800,
+        "events": 43,
+        "missed": 28,
+        "lead_sum": 30000,
+        "at_start": 15
+      },
+      {
+        "horizon": 2000,
+        "windows": 687,
+        "negative": 12706,
+        "false": 389,
+        "episodes": 93,
+        "longest_ms": 800,
+        "events": 43,
+        "missed": 28,
+        "lead_sum": 30000,
+        "at_start": 15
+      }
+    ],
+    "velocity": [
+      {
+        "horizon": 2000,
+        "windows": 687,
+        "negative": 12706,
+        "false": 93,
+        "episodes": 32,
+        "longest_ms": 2000,
+        "events": 43,
+        "missed": 8,
+        "lead_sum": 65500,
+        "at_start": 23
+      },
+      {
+        "horizon": 2000,
+        "windows": 687,
+        "negative": 12706,
+        "false": 93,
+        "episodes": 32,
+        "longest_ms": 2000,
+        "events": 43,
+        "missed": 8,
+        "lead_sum": 65500,
+        "at_start": 23
+      }
+    ]
+  },
+  "us-101": {
+    "retain": [
+      {
+        "horizon": 900,
+        "windows": 650,
+        "negative": 11574,
+        "false": 293,
+        "episodes": 99,
+        "longest_ms": 2000,
+        "events": 62,
+        "missed": 0,
+        "lead_sum": 109900,
+        "at_start": 22
+      },
+      {
+        "horizon": 2000,
+        "windows": 650,
+        "negative": 11574,
+        "false": 1385,
+        "episodes": 220,
+        "longest_ms": 2000,
+        "events": 62,
+        "missed": 0,
+        "lead_sum": 124000,
+        "at_start": 62
+      }
+    ],
+    "drop": [
+      {
+        "horizon": 2000,
+        "windows": 650,
+        "negative": 11574,
+        "false": 291,
+        "episodes": 89,
+        "longest_ms": 700,
+        "events": 62,
+        "missed": 50,
+        "lead_sum": 24000,
+        "at_start": 12
+      },
+      {
+        "horizon": 2000,
+        "windows": 650,
+        "negative": 11574,
+        "false": 291,
+        "episodes": 89,
+        "longest_ms": 700,
+        "events": 62,
+        "missed": 50,
+        "lead_sum": 24000,
+        "at_start": 12
+      }
+    ],
+    "velocity": [
+      {
+        "horizon": 2000,
+        "windows": 650,
+        "negative": 11574,
+        "false": 119,
+        "episodes": 46,
+        "longest_ms": 1300,
+        "events": 62,
+        "missed": 2,
+        "lead_sum": 118500,
+        "at_start": 50
+      },
+      {
+        "horizon": 2000,
+        "windows": 650,
+        "negative": 11574,
+        "false": 119,
+        "episodes": 46,
+        "longest_ms": 1300,
+        "events": 62,
+        "missed": 2,
+        "lead_sum": 118500,
+        "at_start": 50
+      }
+    ]
+  },
+  "lankershim": {
+    "retain": [
+      {
+        "horizon": 900,
+        "windows": 1815,
+        "negative": 34435,
+        "false": 3780,
+        "episodes": 410,
+        "longest_ms": 2000,
+        "events": 74,
+        "missed": 1,
+        "lead_sum": 127400,
+        "at_start": 21
+      },
+      {
+        "horizon": 2000,
+        "windows": 1815,
+        "negative": 34435,
+        "false": 8106,
+        "episodes": 702,
+        "longest_ms": 2000,
+        "events": 74,
+        "missed": 0,
+        "lead_sum": 148000,
+        "at_start": 74
+      }
+    ],
+    "drop": [
+      {
+        "horizon": 2000,
+        "windows": 1815,
+        "negative": 34435,
+        "false": 2121,
+        "episodes": 384,
+        "longest_ms": 800,
+        "events": 74,
+        "missed": 51,
+        "lead_sum": 46000,
+        "at_start": 23
+      },
+      {
+        "horizon": 2000,
+        "windows": 1815,
+        "negative": 34435,
+        "false": 2121,
+        "episodes": 384,
+        "longest_ms": 800,
+        "events": 74,
+        "missed": 51,
+        "lead_sum": 46000,
+        "at_start": 23
+      }
+    ],
+    "velocity": [
+      {
+        "horizon": 2000,
+        "windows": 1815,
+        "negative": 34435,
+        "false": 259,
+        "episodes": 50,
+        "longest_ms": 2000,
+        "events": 74,
+        "missed": 25,
+        "lead_sum": 90500,
+        "at_start": 25
+      },
+      {
+        "horizon": 2000,
+        "windows": 1815,
+        "negative": 34435,
+        "false": 259,
+        "episodes": 50,
+        "longest_ms": 2000,
+        "events": 74,
+        "missed": 25,
+        "lead_sum": 90500,
+        "at_start": 25
+      }
+    ]
+  }
+}

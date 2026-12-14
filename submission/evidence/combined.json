@@ -1,0 +1,52 @@
+{
+  "hold": {
+    "n": 6456000,
+    "issued": 6456000,
+    "miss": 3958790,
+    "paired": 2233880,
+    "baseline_miss": 537242,
+    "bc_miss": 4324,
+    "outside": 47361,
+    "live_outside": 18370
+  },
+  "velocity": {
+    "n": 6456000,
+    "issued": 3790400,
+    "miss": 971295,
+    "paired": 2206432,
+    "baseline_miss": 40871,
+    "bc_miss": 3862,
+    "outside": 47361,
+    "live_outside": 18370
+  },
+  "acceleration": {
+    "n": 6456000,
+    "issued": 3790400,
+    "miss": 972739,
+    "paired": 2206432,
+    "baseline_miss": 41337,
+    "bc_miss": 3862,
+    "outside": 47361,
+    "live_outside": 18370
+  },
+  "exact_clock": {
+    "n": 6456000,
+    "issued": 6456000,
+    "miss": 229960,
+    "paired": 2233880,
+    "baseline_miss": 3455,
+    "bc_miss": 4324,
+    "outside": 47361,
+    "live_outside": 18370
+  },
+  "blindclock": {
+    "n": 6456000,
+    "issued": 2233880,
+    "miss": 4324,
+    "paired": 2233880,
+    "baseline_miss": 4324,
+    "bc_miss": 4324,
+    "outside": 47361,
+    "live_outside": 18370
+  }
+}

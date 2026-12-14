@@ -1,0 +1,6 @@
+No pulse. Which call tells the server about this registered event?
+lesson exit=2
+wake=77 object=42 usable=1
+normal exit=0
+timeout without subscription
+skip exit=0
