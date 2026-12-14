@@ -11,9 +11,11 @@ with sync_playwright() as p:
     crossing.goto((out / 'blind-clock/index.html').as_uri())
     crossing.get_by_text('4.01 m off').wait_for(timeout=5000)
     assert not crossing.locator('video').count()
-    for delay, outage, distance in [(0, 0, '0.40'), (1, 0, '1.76'), (1, 1, '4.01')]:
-        crossing.select_option('#lag', index=delay)
-        crossing.select_option('#outage', index=outage)
+    crossing.select_option('#clock', index=2)
+    assert not crossing.locator('#presets [aria-pressed=true]').count()
+    for label, distance in [('Clear', '0.40'), ('Delayed', '1.76'), ('Dropout', '4.01')]:
+        crossing.get_by_role('button', name=label).click()
+        assert crossing.inner_text('#presets [aria-pressed=true]') == label
         assert crossing.inner_text('#error') == distance + ' m off'
         assert crossing.inner_text('#time') == '2.00 s'
     crossing.uncheck('#area')
