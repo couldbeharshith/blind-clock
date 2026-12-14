@@ -176,8 +176,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif self.path == '/':
             raw = Path('tools/lab.html').read_bytes()
             mime = 'text/html; charset=utf-8'
-        elif self.path == '/film/study.js':
-            raw = Path('tools/film/study.js').read_bytes()
+        elif self.path in ('/film/study.js', '/film/street.js', '/crossing.js'):
+            raw = (Path('tools') / self.path[1:]).read_bytes()
             mime = 'application/javascript'
         elif self.path == '/cases.js':
             raw = (

@@ -54,6 +54,8 @@ page = page.replace(
 )
 lab = inline(source('../lab.html'), 'cases.js', '../cases.js')
 lab = inline(lab, 'film/study.js', 'study.js')
+lab = inline(lab, 'film/street.js', 'street.js')
+lab = inline(lab, 'crossing.js', '../crossing.js')
 lab = lab.replace('<!doctype html>', '<!doctype html><base target="_blank">')
 lab = json.dumps(lab).replace('<', r'\u003c')
 page = page.replace(
@@ -82,10 +84,11 @@ page = page.replace(
 # Keep the interactive crossing independent of the optional film download.
 site = out / 'blind-clock'
 (site / 'film').mkdir(parents=True, exist_ok=True)
-for asset in ('cases.js', 'crossing.js', 'lab.html', 'film/study.js', 'film/street.js'):
+for asset in ('cases.js', 'crossing.js', 'film/study.js', 'film/street.js'):
     shutil.copyfile(here.parent / asset, site / asset)
-landing = source('../index.html').replace('href="film/index.html"', 'href="film.html"')
-(site / 'index.html').write_text(landing, encoding='utf-8')
+landing = source('../lab.html').replace('href="film/index.html"', 'href="film.html"')
+for name in ('index.html', 'lab.html'):
+    (site / name).write_text(landing, encoding='utf-8')
 for name, encoded in media.items():
     shutil.copyfile(here / name, site / name)
     page = page.replace(encoded, name)

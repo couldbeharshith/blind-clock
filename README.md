@@ -8,7 +8,7 @@ BlindClock runs on **QNX 8.0**. It estimates how long each report stays precise 
 
 ## See it in 60 seconds
 
-1. Switch from **Clear** to **Dropout**. At two seconds, the last report goes from 0.40 m to 4.01 m off. Toggle **Show possible positions** to see what BlindClock retains after expiry.
+1. Set **Outage at 1.6 s** to 0 ms, then back to 800 ms. At two seconds, the last report goes from 1.76 m to 4.01 m off. Toggle **Possible positions** to see what BlindClock retains after expiry.
 2. Press play or drag the timeline to watch the signal recover. For a recorded producer failure, open **Film**, choose **Inspect QNX session** and select **Expiry**.
 
 ## Verify it on QNX

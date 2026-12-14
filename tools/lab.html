@@ -60,7 +60,8 @@ p {
   grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr);
   gap: 28px;
 }
-#street {
+#film {
+  aspect-ratio: 8 / 5;
   width: 100%;
   display: block;
   border-radius: 13px;
@@ -130,8 +131,11 @@ small,
   font-size: 15px;
   color: inherit;
 }
+aside details { margin-top: 12px; font-size: 15px; }
+summary { cursor: pointer; }
+
 #results {
-  margin-top: 24px;
+  margin-top: 10px;
 }
 #results > summary {
   padding: 16px;
@@ -167,10 +171,39 @@ tr:last-child td {
 #details {
   padding-top: 12px;
 }
-svg text {
-  font:
-    600 16px 'Segoe UI',
-    sans-serif;
+#filmLink, #github {
+  color: #095b55;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#filmLink { margin-left: auto; }
+#mode { color: #486364; }
+.map { position: relative; }
+#error {
+  position: absolute;
+  top: 4%;
+  left: 3%;
+  background: #102237;
+  color: white;
+  padding: 8px 14px;
+  font-size: clamp(14px, 1.55vw, 22px);
+  font-weight: 650;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.key label { margin: 0; gap: 7px; }
+#area { width: 18px; min-width: 18px; height: 18px; cursor: pointer; }
+aside select { min-width: 106px; }
+#details { font-size: 15px; line-height: 1.65; }
+@media (max-width: 800px) {
+  header { padding: 14px 0; gap: 10px; }
+  h1 { font-size: clamp(25px, 6.5vw, 34px); margin-top: 18px; }
+  #error { padding: 5px 9px; }
+  h2 { font-size: 20px; }
+  p { font-size: 15px; margin-bottom: 12px; }
+  nav { padding: 10px 0; }
+  #mode { display: block; }
 }
 @media (max-width: 800px) {
   .grid {
@@ -179,10 +212,7 @@ svg text {
   aside {
     padding-top: 22px;
   }
-  header small {
-    max-width: 140px;
-    text-align: right;
-  }
+  header small { order: 4; flex-basis: 100%; font-size: 12px; }
   table {
     font-size: 13px;
   }
@@ -230,45 +260,25 @@ header {
 }
 </style>
 <main>
-<header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#07665d" stroke-width="3"><path d="M29 16A13 13 0 1 1 16 3M16 8V16L24 20"/><circle cx="25" cy="6" r="3" fill="#ec7843" stroke="none"/></svg>BlindClock</strong><a id="testbed" hidden href="/live">Live testbed</a><small id="mode">Loading QNX measurements…</small></header>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#07665d" stroke-width="3"><path d="M29 16A13 13 0 1 1 16 3M16 8V16L24 20"/><circle cx="25" cy="6" r="3" fill="#ec7843" stroke="none"/></svg>BlindClock</strong><small id="mode">Loading QNX measurements…</small><a id="testbed" hidden href="/live">Live testbed</a><a id="filmLink" href="film/index.html">▷ Film · 2:18</a><a id="github" href="https://github.com/couldbeharshith/blind-clock">GitHub ↗</a></header>
 <h1>How far off is the last report?</h1>
-<p>A van blocks the view. A cyclist brakes mid-crossing. Change the radio conditions to test what the vehicle knows.</p>
+<p>A van hides a cyclist. Change the signal delay or cut the radio to see when the last position expires.</p>
 <div class="grid"><div>
-<svg id="street" viewBox="0 0 800 500" role="img" aria-label="Top-down junction showing cyclist, last position and predicted region">
-<defs>
-<pattern id="pavers" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#bdcbbf" fill="none"/></pattern>
-<g id="tree"><circle cx="5" cy="6" r="25" fill="#456950" opacity=".23"/><circle r="25" fill="#83ae85"/><circle cx="-6" cy="-5" r="17" fill="#9ac297"/></g>
-<g id="auto"><rect width="106" height="49" rx="14" fill="#213941" opacity=".4" y="5"/><rect width="106" height="49" rx="14" fill="#fcfaf2"/><path d="M15 6H78L85 24L78 43H15L12 25Z" fill="#254950"/><rect x="24" y="5" width="40" height="39" rx="5" fill="#fff"/><path d="M101 8V17M101 32V41" stroke="#fbc66a" stroke-width="5"/></g>
-</defs>
-<rect width="800" height="460" fill="url(#pavers)"/>
-<path d="M0 0H348V85Q348 118 313 118H0ZM800 0H612V85Q612 118 647 118H800ZM0 500V398H310Q348 398 348 430V500ZM800 500V398H650Q612 398 612 430V500Z" fill="#b8d3a9"/>
-<g><use href="#tree" x="55" y="68"/><use href="#tree" x="116" y="68"/><use href="#tree" x="300" y="48"/><use href="#tree" x="672" y="60"/><use href="#tree" x="747" y="65"/><use href="#tree" x="75" y="460"/><use href="#tree" x="277" y="460"/><use href="#tree" x="725" y="470"/></g>
-<path d="M0 155H340Q385 155 385 110V0H575V110Q575 155 620 155H800V365H620Q575 365 575 410V500H385V410Q385 365 340 365H0Z" fill="#43545a"/>
-<path d="M0 244H372M598 244H800M527 0V141M527 379V500" stroke="#ebdfac" stroke-width="3" stroke-dasharray="22 14"/>
-<path d="M396 152H566M396 365H566" stroke="#e6ece6" stroke-width="31" stroke-dasharray="10 10" opacity=".66"/>
-<path d="M0 253H800V337H0Z" fill="#82dcf2" opacity=".12"/>
-<path d="M0 253H800M0 337H800" stroke="#9ad6e0" stroke-dasharray="6 6"/>
-<path d="M143 295L370 161L654 0H800V151L363 229Z" fill="#152a33" opacity=".22"/>
-<use href="#auto" x="51" y="270"/>
-<path d="M178 295H264M251 283L264 295L251 307" stroke="#e1f4f1" stroke-width="4" fill="none"/>
-<g transform="translate(222 169)"><rect rx="10" width="149" height="65" fill="#1e303c"/><rect rx="10" y="-5" width="149" height="65" fill="#e8aa56"/><rect x="7" y="1" width="99" height="53" rx="5" fill="#ffcc7e"/><path d="M114 0H129L135 26L129 54H114Z" fill="#293e42"/><text x="20" y="33" fill="#543618">Parked van</text></g>
-<path d="M480 0V500" stroke="#ffffff" stroke-opacity=".35" stroke-dasharray="3 5"/>
-<circle id="disk" cx="480" fill-opacity=".32" stroke-width="3"/>
-<g id="old"><circle r="10" stroke="#ffc28a" stroke-width="4" fill="#5a3825"/><path d="M12 0H78" stroke="#ffc28a"/><rect x="78" y="-15" width="116" height="30" rx="6" fill="#ffe3c5"/><text x="89" y="5" fill="#6d360d">Last report</text></g>
-<g id="bike"><path d="M0 -18V18M-10 7H10" stroke="#102e37" stroke-width="6" stroke-linecap="round"/><rect x="-10" y="-8" width="20" height="13" rx="5" fill="#63e1de"/><circle r="7" fill="#fff" stroke="#114150" stroke-width="2"/><path d="M-13 0H-65" stroke="white"/><rect x="-147" y="-15" width="82" height="30" rx="6" fill="white"/><text x="-134" y="5" fill="#17393d">Cyclist</text></g>
-<rect x="18" y="16" width="223" height="52" rx="9" fill="#163a40"/><text id="error" x="35" y="48" fill="#fff"/>
-<path d="M655 322V314M655 318H775M775 322V314" stroke="#fff" stroke-width="2"/><text x="702" y="306" fill="white">5 m</text>
-</svg>
+<div class="map">
+<canvas id="film" width="1920" height="1200" role="img" aria-label="Junction with the cyclist, last report and possible positions"></canvas>
+<output id="error"></output>
+</div>
 <nav><button id="play">Play</button><input id="seek" type="range" aria-label="Scenario time" min="0" value="0"><output id="time"></output></nav>
-<div class="key"><span>◉ Last received position</span><span>● Actual cyclist</span><span id="region"></span></div>
+<div class="key"><label><input type="checkbox" id="area" checked>Possible positions</label><span id="region"></span></div>
 </div>
 <aside><h2>Radio conditions</h2>
 <label>Packet delay<select id="lag"><option>100 ms</option><option selected>400 ms</option><option>800 ms</option></select></label>
 <label>Clock ahead<select id="clock"><option>0 ms</option><option selected>100 ms</option><option>400 ms</option></select></label>
 <label>Outage at 1.6 s<select id="outage"><option>0 ms</option><option selected>800 ms</option><option>1600 ms</option></select></label>
 <div id="verdict" aria-live="polite"><b id="life"></b><p id="why"></p></div>
-<div id="details"></div>
+<details><summary>Report details</summary><div id="details"></div></details>
 </aside></div>
+
 <details id="results">
 <summary>Explore traffic studies and QNX benchmarks</summary>
 <section><h2>What happens on a recorded drive?</h2>
@@ -318,8 +328,10 @@ header {
 </section></details></main>
 <script src="cases.js"></script>
 <script src="film/study.js"></script>
+<script src="film/street.js"></script>
+<script src="crossing.js"></script>
 <script>
-const $ = (id) => document.getElementById(id)
+if (window.connected || window.self !== window.top) $('filmLink').hidden = true
 
 function timing() {
   const runs = window.timings[$('trial').selectedIndex]
@@ -348,6 +360,7 @@ function timing() {
 }
 $('trial').onchange = timing
 if (window.timings) timing()
+let replayFromStart = true
 let frames = [],
   timer,
   request = 0
@@ -362,22 +375,9 @@ function show(i) {
   const [t, y, last, cv, mid, r, left, gain, entry, flags, age] = frames[i]
   $('seek').value = i
   $('time').textContent = (t / 1000).toFixed(2) + ' s'
-  for (const [id, pos] of [
-    ['bike', y],
-    ['old', last]
-  ])
-    $(id).setAttribute('transform', 'translate(480 ' + (295 - 24 * pos) + ')')
-  const disk = $('disk'),
-    color = left ? '#65f6ce' : '#ffae68'
-  for (const [k, v] of Object.entries({
-    cy: 295 - 24 * mid,
-    r: 24 * r,
-    fill: color,
-    stroke: color
-  }))
-    disk.setAttribute(k, v)
-  $('region').textContent = '◯ ' + r.toFixed(2) + ' m reachable radius'
-  $('error').textContent = 'Last point off by ' + Math.abs(y - last).toFixed(2) + ' m'
+  drawCrossing(frames[i])
+  $('region').textContent = r.toFixed(2) + ' m radius'
+  $('error').textContent = Math.abs(y - last).toFixed(2) + ' m off'
   $('verdict').className = left ? '' : 'stale'
   $('life').textContent = left ? left + ' ms of precision left' : 'Precision expired'
   $('why').textContent =
@@ -386,12 +386,12 @@ function show(i) {
       : flags & 32
         ? 'Clock uncertainty alone exceeds the budget. '
         : !left
-          ? 'Outside the precision policy. '
-          : 'Within the 2 m budget. ') +
+          ? 'The last point is too uncertain. '
+          : 'Within the 2 m limit. ') +
     (entry < 0
-      ? 'No predicted entry within 2 s.'
+      ? 'No lane entry predicted in the next 2 s.'
       : entry === 0
-        ? 'Possible lane overlap now.'
+        ? 'The cyclist could be in the lane now.'
         : 'Possible lane entry in ' + entry + '–' + (entry + 50) + ' ms.')
   $('details').innerHTML =
     'Actual age <b>' +
@@ -419,6 +419,7 @@ async function update() {
         ).json()
       : [window.cases.crossing[n], window.cases.city[n]]
     if (id !== request) return
+    replayFromStart = true
     frames = a.frames
     $('seek').max = frames.length - 1
     show(frames.findIndex((f) => f[0] === 2000))
@@ -461,21 +462,27 @@ async function update() {
       $('mode').textContent = 'Results unavailable · check guest or cases.js'
       $('scores').replaceChildren()
       $('note').textContent = $('paired').textContent = ''
+      $('error').textContent = $('region').textContent = ''
       $('life').textContent = 'No result'
       $('why').textContent = $('details').textContent = ''
-      $('street').style.visibility = 'hidden'
+      $('film').style.visibility = 'hidden'
     }
     return
   }
-  $('street').style.visibility = 'visible'
+  $('film').style.visibility = 'visible'
+}
+$('area').onchange = () => {
+  if (frames.length) drawCrossing(frames[+$('seek').value])
 }
 $('seek').oninput = () => {
   stop()
+  replayFromStart = false
   show(+$('seek').value)
 }
 $('play').onclick = () => {
   if (timer) return stop()
-  if (+$('seek').value === frames.length - 1) show(0)
+  if (+$('seek').value === frames.length - 1 || replayFromStart) show(0)
+  replayFromStart = false
   $('play').textContent = 'Pause'
   timer = setInterval(() => {
     const i = +$('seek').value + 1

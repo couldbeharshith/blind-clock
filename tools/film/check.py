@@ -9,15 +9,16 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     crossing = browser.new_page(offline=True)
     crossing.goto((out / 'blind-clock/index.html').as_uri())
-    crossing.locator('#error').get_by_text('4.01').wait_for(timeout=5000)
+    crossing.get_by_text('4.01 m off').wait_for(timeout=5000)
     assert not crossing.locator('video').count()
-    for label, distance in [('Clear', '0.40'), ('Delayed', '1.76'), ('Dropout', '4.01')]:
-        crossing.get_by_role('button', name=label).click()
-        assert crossing.inner_text('#error') == distance
+    for delay, outage, distance in [(0, 0, '0.40'), (1, 0, '1.76'), (1, 1, '4.01')]:
+        crossing.select_option('#lag', index=delay)
+        crossing.select_option('#outage', index=outage)
+        assert crossing.inner_text('#error') == distance + ' m off'
         assert crossing.inner_text('#time') == '2.00 s'
     crossing.uncheck('#area')
-    crossing.fill('#seek', '2400')
-    assert 'precision left' in crossing.inner_text('#status')
+    crossing.fill('#seek', '37')
+    assert 'precision left' in crossing.inner_text('#life')
     for width in (320, 390, 800, 1366):
         crossing.set_viewport_size({'width': width, 'height': 800})
         assert crossing.evaluate('document.documentElement.scrollWidth <= innerWidth')
