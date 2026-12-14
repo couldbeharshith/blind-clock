@@ -1,4 +1,4 @@
-"""Deterministic Peachtree sample. See docs/TESTBED.md for data attribution."""
+"""Deterministic Peachtree sample. See docs/VALIDATION.md for data attribution."""
 
 import collections
 import csv

@@ -1,42 +1,46 @@
-# Windows 11 and VMware Workstation
+# Build and run BlindClock
 
-For a two-minute review, open [Junction lab](../tools/lab.html) from a **local checkout**. Keep tools/cases.js and tools/film/study.js in place. All 27 settings work offline. Replay the original multi-source session in [Trace inspector](../tools/replay.html) by selecting [demo.jsonl](../evidence/demo.jsonl).
+**Target** · QNX OS 8.0.0 x86_64 in VMware Workstation, UEFI, one virtual CPU, 1 GiB RAM.
 
-## Native run
+**Toolchain** · Windows 11 x64, QNX SDP 8.0, `qcc -Vgcc_ntox86_64` (GCC 12.2.0), C11 and Make. See the [Makefile](../Makefile).
 
-Use Windows 11 x64, Python 3.11+ on PATH as python, Windows OpenSSH client, VMware Workstation with vmrun and a private NAT network, and [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere). Deploy the license in myQNX. Install QNX SDP 8.0 Windows host tools, x86_64 target and mkqnximage VMware components using Software Center. The launcher assumes C:\qnx800 unless QNX_BASE is set. Use a short checkout path without spaces. No Linux host is needed.
+## 1. Set up the host
 
-In VMware Virtual Network Editor check VMnet8. Choose an unused IPv4 address on its subnet outside the DHCP range, excluding the gateway and host. This machine used 192.168.249.71 on a /24. Substitute your address and vmrun location below. From PowerShell in the checkout run
+- Activate [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere). In QNX Software Center install the Windows host tools, x86_64 target and mkqnximage VMware components. Set `QNX_BASE` if the SDK is outside `C:\qnx800`.
+- Install Python 3.11+ as `python` on PATH, Windows OpenSSH Client and VMware Workstation with vmrun. Clone into a short path without spaces.
+- Use a dedicated development VM on a private NAT network. In VMware Virtual Network Editor, choose a free VMnet8 address outside the DHCP pool, excluding the host and gateway.
+
+## 2. Build, deploy and test
+
+From PowerShell in the repository root, substitute your address and vmrun path.
 
 ```powershell
 .\blindclock.cmd 192.168.249.71 --setup --vmrun "F:\Apps\VMware\vmrun.exe" --serve
 ```
 
-The command loads qnxsdp-env.bat, creates a dedicated Ed25519 identity under %USERPROFILE%\.ssh\bc-vmware if absent, and creates a headless x86_64 UEFI guest under build\vmware if absent. It uses one vCPU, 1 GiB RAM, VMware NAT and no nested virtualization. The address is configured at creation. Reuse that address on subsequent runs. The script pins the generated SSH host key, builds ten programs, deploys to /tmp/blindclock, runs three trials and computes the replay matrix. Expect several minutes. Keep the development guest on a trusted private network. Never publish build/, guest disks or keys.
+The launcher loads the SDK, creates an SSH key under `%USERPROFILE%\.ssh\bc-vmware`, creates the guest under `build/vmware`, builds ten programs and deploys them to `/tmp/blindclock`. It runs [the native suite](../tools/target.sh) three times. Compare `build/results` with the [sample log](../evidence/run1.log). Omit `--serve` for tests only.
 
-Open the [live testbed](http://127.0.0.1:8787/live) to launch the supervised QNX processes. [Fault walkthrough and kernel evidence](TESTBED.md). With the testbed active, close the bridge with Ctrl+C before running any separate daemon tests. Leaving the browser tab does not end the session.
+## 3. Stop a sensor
 
-Open [the local lab](http://127.0.0.1:8787/) after the server announces readiness. Each radio change runs two native bc-lab jobs over SSH. The scrubber replays those results locally. The scheduling table always comes from the most recent completed suite. Stop the HTTP server with Ctrl+C. For an already deployed and running guest use the command below or double-click [Live-Testbed.cmd](../Live-Testbed.cmd) on the configured host. The launcher uses 192.168.249.71 by default. Pass another address as the first argument to override it.
+Open the [live testbed](http://127.0.0.1:8787/live). Stop **Roadside**. Object 17 loses precision while LiDAR keeps tracking object 23. Restart Roadside and check that its PID changes while the daemon PID stays the same. The [junction lab](http://127.0.0.1:8787/) runs timing experiments on the guest.
+
+Close the bridge with Ctrl+C before running the [codelab](CODELAB.md) or other daemon tests. To reconnect to a running, deployed guest, use `.\blindclock.cmd 192.168.249.71 --serve-only` with its original address. To shut down, use the codelab SSH command, run `shutdown -b` in the guest and power off the halted VM.
+
+## Offline checks
+
+- Run `python tools/acceptance.py` to verify captured results and `python tools/check.py evidence/demo.jsonl` to check the IPC trace. Open [the viewer](../tools/replay.html) locally and select that trace.
+- Run `python tools/film/package.py` and open `build/BlindClock-Interactive.html` in Chrome or Edge. Playback uses recorded data. The [hosted demo](https://blind-clock.vercel.app/) needs no setup.
+
+<details>
+<summary>Troubleshooting and additional measurements</summary>
+
+Check `build/vmware/output/console.log`, VMnet8 and VMware services for startup issues. For build errors, run `call C:\qnx800\qnxsdp-env.bat`, `qcc -V` and `make -B` in Command Prompt. Keep assertions enabled.
+
+To build the optional studies, run `python tools/study_build.py` in an SDK prompt. For a fresh instrumented run, install Playwright and Chromium, close the bridge and use a separate checkout. The commands below replace recorded results and lab data.
 
 ```powershell
-.\blindclock.cmd 192.168.249.71 --serve-only
+cmd /d /c 'call C:\qnx800\qnxsdp-env.bat && py -3.13 tools\windows.py 192.168.249.71 --setup --vmrun F:\Apps\VMware\vmrun.exe --trace --export --sites --live-test'
+py -3.13 tools/film/evidence.py
 ```
 
-Omit --serve for tests only. Inspect build/results for the three raw logs, traces, hashes, cases and timings. The checked-in evidence is separate. The guest persists so you can use the [codelab](CODELAB.md). To stop it, close the bridge, use the codelab SSH command, issue `shutdown -b` inside the guest and power off the halted BC guest in VMware. The VMX is build/vmware/local/vmware_files/vmware.vmx.
-
-## Acceptance experiments
-
-The entry point for saved runs is `python tools/acceptance.py`. To collect new measurements, close the bridge and run `python tools/study_build.py` from an SDK prompt. It calls `make -B studies` and records the compiler, flags, input hashes and 18 binary hashes. A native study capture rechecks these before transfer and saves build.json with the launch script digest. Rebuild after changing a source file. Earlier captures include host binary fingerprints and were checked by a separate clean rebuild. Their original collection predates this build manifest. See [process death](ACCEPTANCE.md), [host timing](LINK-RESULTS.md), [clock and motion studies](STUDIES.md) and the [fixed cadence results](CADENCE-RESULTS.md).
-
-## Troubleshooting
-
-* Inspect build/vmware/output/console.log for startup. BIOS mode did not produce reachable networking on the test host. Use UEFI. Verify the NAT subnet, address and VMware services.
-* Run `call C:\qnx800\qnxsdp-env.bat`, `qcc -V` and `make -B` in cmd.exe to isolate compiler problems. The compiler target is gcc_ntox86_64, C11 with _QNX_SOURCE, -O2, -Wall and -Wextra. Do not disable assertions.
-* The guest runner expects a dedicated VM with no existing blindclock.v2 service. It uses the development image's root account, SCP legacy mode and pinned OpenSSH settings. Check the local public key and host key if login fails.
-* The host helper uses the Python standard library. Optional UI tests need Playwright with Chromium. From the project root run `py -3.13 -X utf8 tests/viewer.py`, `py -3.13 tests/lab.py` and, with the guest deployed and port 8787 free, `py -3.13 tests/lab.py --live 192.168.249.71`.
-
-[QNX image generator](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html) · [QNX compiler](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)
-
-## Refreshing artifacts
-
-Use --export on a full run to update tools/cases.js with the new offline comparisons and timing results. Review the logs under build/results before updating evidence. See the [offline player instructions](../tools/film/README.md) to package the recorded lab and session.
+</details>

@@ -59,11 +59,7 @@ page = page.replace(
 )
 for name in ['../cases.js', 'study.js', 'street.js', 'film.js', 'player.js']:
     page = inline(page, name)
-notes = html.escape(
-    '\n\n'.join(
-        (root / 'docs' / n).read_text(encoding='utf-8') for n in ('VALIDATION.md', 'TESTBED.md')
-    )
-)
+notes = html.escape((root / 'docs/VALIDATION.md').read_text(encoding='utf-8'))
 license_text = html.escape((root / 'LICENSE').read_text(encoding='utf-8'))
 page = page.replace(
     '<a target="_blank" rel="noopener" href="../../docs/VALIDATION.md">Methods &amp; data credits</a>',
