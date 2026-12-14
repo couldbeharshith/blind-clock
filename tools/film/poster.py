@@ -1,15 +1,16 @@
 """Render cover artwork from the same geometry and recorded scenario as the film."""
+
 from pathlib import Path
 import base64
 from playwright.sync_api import sync_playwright
 
-here=Path(__file__).resolve().parent
-root=here.parents[1]
+here = Path(__file__).resolve().parent
+root = here.parents[1]
 with sync_playwright() as p:
-    browser=p.chromium.launch()
-    page=browser.new_page()
-    page.goto((here/'index.html').as_uri())
-    url=page.evaluate("""()=>{
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.goto((here / 'index.html').as_uri())
+    url = page.evaluate("""()=>{
         c.setTransform(1.2,0,0,1.2,0,0)
         block(0,0,1600,900,ink)
         c.save()
@@ -42,6 +43,6 @@ with sync_playwright() as p:
         text('A blind junction on QNX 8.0',69,791,34,'#c2d9e3',500)
         return canvas.toDataURL('image/jpeg',.96)
     }""")
-    (root/'build').mkdir(exist_ok=True)
-    (root/'build/BlindClock-Cover.jpg').write_bytes(base64.b64decode(url.split(',')[1]))
+    (root / 'build').mkdir(exist_ok=True)
+    (root / 'build/BlindClock-Cover.jpg').write_bytes(base64.b64decode(url.split(',')[1]))
     browser.close()

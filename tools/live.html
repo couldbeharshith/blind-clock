@@ -4,28 +4,270 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlindClock · Live testbed</title>
 <style>
-*{box-sizing:border-box}body{--green:#76ecc2;--amber:#ffab71;--line:#304455;--muted:#acbdcd;margin:0;background:#0c1a28;color:#f5fafb;font:16px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1480px;margin:auto;padding:0 3%}header,.row,footer,.rail,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{height:73px}h1{font-size:27px;letter-spacing:-.8px}h1 span{font-weight:400;color:var(--muted);margin-left:15px}
-small,.meta,footer{font:14px Consolas,monospace;color:var(--muted)}.meta{letter-spacing:1.4px;font-weight:bold;text-transform:uppercase}
-#status{color:var(--green)}.bad,#status.bad{color:var(--amber)}a{color:inherit}
-.grid{display:grid;grid-template-columns:1.77fr 1fr;gap:24px}
-section,aside{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#142638}
-.rail{padding:17px 20px;border-bottom:1px solid var(--line)}canvas{display:block;width:100%;height:342px;background:#102130}
-.key{justify-content:flex-start;font-size:14px;gap:20px;color:#c3d3df;padding:10px 20px;background:#102130}
-.key b{font-size:18px}.tracks{display:flex;border-top:1px solid var(--line)}.track{flex:1;padding:16px 20px;min-width:0}.track+.track{border-left:1px solid var(--line)}
-.track strong{font-size:21px;display:block;margin-top:5px;color:var(--green)}.track strong.bad{color:var(--amber)}
-button{border:1px solid #486075;border-radius:6px;background:transparent;color:#e9f3fb;font:600 15px "Segoe UI",sans-serif;padding:8px 14px;cursor:pointer}
-button:hover,button:focus-visible{background:#284057}button.active{border-color:var(--green);color:var(--green);background:#123d40}
-button.stop{background:#263f52}button.recover{background:var(--amber);color:#152334;border-color:transparent}button:disabled{cursor:default}
-aside{padding:0 20px;display:flex;flex-direction:column;justify-content:space-evenly}
-aside .row{padding:12px 0}.device{border-bottom:1px solid var(--line);min-height:73px}
-.device strong{font-size:20px}.device small{display:block;margin-top:5px}
-#commands .row{padding:0 0 12px}.rail strong{font-size:19px}#commands button{flex:1;padding:8px 2px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);padding:16px 0}
-.metrics div{padding-left:22px;border-left:1px solid var(--line)}.metrics div:first-child{padding-left:0;border:0}
-.metrics b{display:block;font-size:26px;margin-top:2px}footer{padding:15px 0}.lost .grid,.lost .metrics{opacity:.38}
-#scrub{accent-color:var(--green);width:20vw}#play{padding:5px 13px}
-@media(max-width:1050px){.grid{grid-template-columns:1fr}h1 span{display:none}header .row{flex-wrap:wrap}header,footer{flex-wrap:wrap;height:auto;padding:12px 0}.metrics{grid-template-columns:repeat(2,1fr);gap:16px}.metrics div{padding:0;border:none}.key{flex-wrap:wrap}main{padding:0 12px}canvas{height:auto;aspect-ratio:1.8}.track{padding:10px}.track strong{font-size:16px}.device strong{font-size:17px}button{padding:7px 9px}h1{margin:0}}
+* {
+  box-sizing: border-box;
+}
+body {
+  --green: #76ecc2;
+  --amber: #ffab71;
+  --line: #304455;
+  --muted: #acbdcd;
+  margin: 0;
+  background: #0c1a28;
+  color: #f5fafb;
+  font:
+    16px 'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  max-width: 1480px;
+  margin: auto;
+  padding: 0 3%;
+}
+header,
+.row,
+footer,
+.rail,
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  height: 73px;
+}
+h1 {
+  font-size: 27px;
+  letter-spacing: -0.8px;
+}
+h1 span {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 15px;
+}
+small,
+.meta,
+footer {
+  font:
+    14px Consolas,
+    monospace;
+  color: var(--muted);
+}
+.meta {
+  letter-spacing: 1.4px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+#status {
+  color: var(--green);
+}
+.bad,
+#status.bad {
+  color: var(--amber);
+}
+a {
+  color: inherit;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.77fr 1fr;
+  gap: 24px;
+}
+section,
+aside {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #142638;
+}
+.rail {
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--line);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 342px;
+  background: #102130;
+}
+.key {
+  justify-content: flex-start;
+  font-size: 14px;
+  gap: 20px;
+  color: #c3d3df;
+  padding: 10px 20px;
+  background: #102130;
+}
+.key b {
+  font-size: 18px;
+}
+.tracks {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+.track {
+  flex: 1;
+  padding: 16px 20px;
+  min-width: 0;
+}
+.track + .track {
+  border-left: 1px solid var(--line);
+}
+.track strong {
+  font-size: 21px;
+  display: block;
+  margin-top: 5px;
+  color: var(--green);
+}
+.track strong.bad {
+  color: var(--amber);
+}
+button {
+  border: 1px solid #486075;
+  border-radius: 6px;
+  background: transparent;
+  color: #e9f3fb;
+  font:
+    600 15px 'Segoe UI',
+    sans-serif;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button:hover,
+button:focus-visible {
+  background: #284057;
+}
+button.active {
+  border-color: var(--green);
+  color: var(--green);
+  background: #123d40;
+}
+button.stop {
+  background: #263f52;
+}
+button.recover {
+  background: var(--amber);
+  color: #152334;
+  border-color: transparent;
+}
+button:disabled {
+  cursor: default;
+}
+aside {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+aside .row {
+  padding: 12px 0;
+}
+.device {
+  border-bottom: 1px solid var(--line);
+  min-height: 73px;
+}
+.device strong {
+  font-size: 20px;
+}
+.device small {
+  display: block;
+  margin-top: 5px;
+}
+#commands .row {
+  padding: 0 0 12px;
+}
+.rail strong {
+  font-size: 19px;
+}
+#commands button {
+  flex: 1;
+  padding: 8px 2px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.metrics div {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+.metrics div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.metrics b {
+  display: block;
+  font-size: 26px;
+  margin-top: 2px;
+}
+footer {
+  padding: 15px 0;
+}
+.lost .grid,
+.lost .metrics {
+  opacity: 0.38;
+}
+#scrub {
+  accent-color: var(--green);
+  width: 20vw;
+}
+#play {
+  padding: 5px 13px;
+}
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  h1 span {
+    display: none;
+  }
+  header .row {
+    flex-wrap: wrap;
+  }
+  header,
+  footer {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .metrics div {
+    padding: 0;
+    border: none;
+  }
+  .key {
+    flex-wrap: wrap;
+  }
+  main {
+    padding: 0 12px;
+  }
+  canvas {
+    height: auto;
+    aspect-ratio: 1.8;
+  }
+  .track {
+    padding: 10px;
+  }
+  .track strong {
+    font-size: 16px;
+  }
+  .device strong {
+    font-size: 17px;
+  }
+  button {
+    padding: 7px 9px;
+  }
+  h1 {
+    margin: 0;
+  }
+}
 </style>
 <main class="lost">
 <header><div class="row"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="#76ecc2" stroke-width="3"><path d="M29 16A13 13 0 1 1 16 3M16 8V16L24 20"/><circle cx="25" cy="6" r="3" fill="#ffab71" stroke="none"/></svg><h1>BlindClock <span>Fault testbed</span></h1></div>
@@ -47,128 +289,273 @@ aside .row{padding:12px 0}.device{border-bottom:1px solid var(--line);min-height
 <footer><span>QNX 8.0 · VMware · Simulated sensors</span><span id="time"></span></footer>
 </main>
 <script>
-const $=id=>document.getElementById(id),main=document.querySelector('main')
-const canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
-const names=['Roadside','Peer vehicle','Local LiDAR'],cmd=['road','peer','lidar']
-const colors=['#76ecc2','#c5abff','#85c7fc'],amber='#ffab71'
-const recording=window.recorded
-let sample=null
-$('devices').innerHTML=names.map((n,i)=>'<div class="row device"><div><strong>'+n+'</strong><small id="src'+i+'"></small></div><button id="'+cmd[i]+'">Stop</button></div>').join('')
-document.querySelector('.metrics').innerHTML=['Timer pulses','Notifications','IPC read','Expiries','Worst expiry lag'].map((label,i)=>'<div><span class="meta">'+label+'</span><b id="m'+i+'">—</b></div>').join('')
-function map(s){
- const w=canvas.clientWidth,h=canvas.clientHeight,k=Math.min(w/29,h/15)
- canvas.width=w*2;canvas.height=h*2;c.scale(2,2)
- const X=x=>w*.5+(x-10)*k,Y=y=>h*.5-y*k
- function line(x,y,u,v,col,weight=1){
-  c.beginPath();c.moveTo(X(x),Y(y));c.lineTo(X(u),Y(v));c.strokeStyle=col;c.lineWidth=weight;c.stroke()
- }
- function label(x,y,t,color){
-  c.font='600 '+(w<500?12:15)+'px Consolas';c.fillStyle=color;c.fillText(t,X(x),Y(y))
- }
- for(let i=-6;i<=26;i++)line(i,-10,i,10,'#1e3344')
- for(let i=-10;i<=10;i++)line(-6,i,26,i,'#1e3344')
- const L=s.length,H=s.width/2
- c.fillStyle='#31516180';c.fillRect(X(0),Y(H),k*L,k*2*H)
- for(let y of [-H,H])line(0,y,L,y,'#759baa',1.5)
- c.setLineDash([8,8]);line(0,0,L,0,'#99b2c4');line(12,-6.4,12,6.4,'#749098');c.setLineDash([])
- for(let x=0;x<=L;x+=5)label(x-.45,H+.48,x+'m','#b2c5d4')
- label(-2,.15,'EGO','#f4fafb');line(-.4,0,.5,0,'#fff',2);line(.2,.3,.5,0,'#fff',2);line(.2,-.3,.5,0,'#fff',2)
- for(let obj of s.objects){
-  for(let d of obj.disks.slice().reverse()){
-   const x=X(d.x),y=Y(d.y),r=d.r*k,col=d.left?colors[d.source]:amber
-   c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=col+'2c';c.fill()
-   if(!d.left)c.setLineDash([6,5])
-   c.strokeStyle=col;c.lineWidth=2.5;c.stroke();c.setLineDash([])
-   c.beginPath();c.arc(x,y,3.5,0,2*Math.PI);c.fillStyle=col;c.fill()
+const $ = (id) => document.getElementById(id),
+  main = document.querySelector('main')
+const canvas = document.querySelector('canvas'),
+  c = canvas.getContext('2d')
+const names = ['Roadside', 'Peer vehicle', 'Local LiDAR'],
+  cmd = ['road', 'peer', 'lidar']
+const colors = ['#76ecc2', '#c5abff', '#85c7fc'],
+  amber = '#ffab71'
+const recording = window.recorded
+let sample = null
+$('devices').innerHTML = names
+  .map(
+    (n, i) =>
+      '<div class="row device"><div><strong>' +
+      n +
+      '</strong><small id="src' +
+      i +
+      '"></small></div><button id="' +
+      cmd[i] +
+      '">Stop</button></div>'
+  )
+  .join('')
+document.querySelector('.metrics').innerHTML = [
+  'Timer pulses',
+  'Notifications',
+  'IPC read',
+  'Expiries',
+  'Worst expiry lag'
+]
+  .map(
+    (label, i) => '<div><span class="meta">' + label + '</span><b id="m' + i + '">—</b></div>'
+  )
+  .join('')
+
+function map(s) {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    k = Math.min(w / 29, h / 15)
+  canvas.width = w * 2
+  canvas.height = h * 2
+  c.scale(2, 2)
+  const X = (x) => w * 0.5 + (x - 10) * k,
+    Y = (y) => h * 0.5 - y * k
+  function line(x, y, u, v, col, weight = 1) {
+    c.beginPath()
+    c.moveTo(X(x), Y(y))
+    c.lineTo(X(u), Y(v))
+    c.strokeStyle = col
+    c.lineWidth = weight
+    c.stroke()
   }
-  const d=obj.disks.find(d=>d.left)||obj.disks[0]
-  if(d)label(Math.max(-2,Math.min(20,d.x+1)),Math.min(6.4,Math.max(-6.5,d.y+.22)),'#'+obj.id,obj.degraded?amber:'#ffffff')
- }
+  function label(x, y, t, color) {
+    c.font = '600 ' + (w < 500 ? 12 : 15) + 'px Consolas'
+    c.fillStyle = color
+    c.fillText(t, X(x), Y(y))
+  }
+  for (let i = -6; i <= 26; i++) line(i, -10, i, 10, '#1e3344')
+  for (let i = -10; i <= 10; i++) line(-6, i, 26, i, '#1e3344')
+  const L = s.length,
+    H = s.width / 2
+  c.fillStyle = '#31516180'
+  c.fillRect(X(0), Y(H), k * L, k * 2 * H)
+  for (let y of [-H, H]) line(0, y, L, y, '#759baa', 1.5)
+  c.setLineDash([8, 8])
+  line(0, 0, L, 0, '#99b2c4')
+  line(12, -6.4, 12, 6.4, '#749098')
+  c.setLineDash([])
+  for (let x = 0; x <= L; x += 5) label(x - 0.45, H + 0.48, x + 'm', '#b2c5d4')
+  label(-2, 0.15, 'EGO', '#f4fafb')
+  line(-0.4, 0, 0.5, 0, '#fff', 2)
+  line(0.2, 0.3, 0.5, 0, '#fff', 2)
+  line(0.2, -0.3, 0.5, 0, '#fff', 2)
+  for (let obj of s.objects) {
+    for (let d of obj.disks.slice().reverse()) {
+      const x = X(d.x),
+        y = Y(d.y),
+        r = d.r * k,
+        col = d.left ? colors[d.source] : amber
+      c.beginPath()
+      c.arc(x, y, r, 0, 2 * Math.PI)
+      c.fillStyle = col + '2c'
+      c.fill()
+      if (!d.left) c.setLineDash([6, 5])
+      c.strokeStyle = col
+      c.lineWidth = 2.5
+      c.stroke()
+      c.setLineDash([])
+      c.beginPath()
+      c.arc(x, y, 3.5, 0, 2 * Math.PI)
+      c.fillStyle = col
+      c.fill()
+    }
+    const d = obj.disks.find((d) => d.left) || obj.disks[0]
+    if (d)
+      label(
+        Math.max(-2, Math.min(20, d.x + 1)),
+        Math.min(6.4, Math.max(-6.5, d.y + 0.22)),
+        '#' + obj.id,
+        obj.degraded ? amber : '#ffffff'
+      )
+  }
 }
-function render(s){
- sample=s
- $('retry').hidden=!!s||!!recording
- main.classList.toggle('lost',!s)
- document.querySelectorAll('aside button').forEach(b=>b.disabled=!s||!!recording)
- $('status').className=s?'meta':'meta bad'
- $('status').textContent=recording?'● Recorded session':s?'● Live on QNX':'Stream unavailable'
- if(!s)return
- map(s)
- $('scene').textContent=s.degraded?'Scene degraded':'Reports current'
- $('scene').className=s.degraded?'bad':''
- $('size').textContent=s.length+' × '+s.width+' m corridor'
- $('pid').textContent='daemon '+s.daemon
- $('time').textContent='Tick 20 ms · '+s.failures+' failed notifications · '+s.late+' expiries >20 ms late'
- ;[s.ticks,s.notices,s.us+' µs',s.expires,s.worst+' ms'].forEach((v,i)=>$('m'+i).textContent=v)
- for(let i=0;i<3;i++){
-  const [pid,mode]=s.processes[i],d=s.objects.flatMap(o=>o.disks).find(d=>d.source===i)
-  const info=$('src'+i),btn=$(cmd[i])
-  info.textContent=(pid?'PID '+pid:'Stopped')+' · '+(!d?'Waiting':d.left?d.left+' ms left':'Expired')
-  info.className=mode===1&&d?.left?'':'bad'
-  btn.textContent=mode===1?'Stop':mode?'Reset':'Restart'
-  btn.className=mode===1?'stop':'recover'
- }
- for(let [id,yes] of Object.entries({skew:s.processes[0][1]===2,conflict:s.processes[1][1]===3,load:s.processes[3][1],short:s.length===9,wide:s.width===7,normal:s.length===20&&s.width===3.5})){
-  $(id).classList.toggle('active',!!yes)
-  $(id).setAttribute('aria-pressed',!!yes)
- }
- for(let [id,key] of [[17,'a'],[23,'b']]){
-  const o=s.objects.find(x=>x.id===id),v=$(key)
-  v.className=o?.degraded?'bad':''
-  v.textContent=!o?'Waiting':id===17&&s.processes[0][1]===2?'Clock fault':o.flags&32?'Clock limit':o.flags&2?'Expired report':o.flags&4?'Sensor conflict':o.degraded?'Incomplete':o.entry===0?'Possible overlap within 50 ms':o.entry>0?'Possible entry · '+o.entry+' ms':'Tracking'
- }
+
+function render(s) {
+  sample = s
+  $('retry').hidden = !!s || !!recording
+  main.classList.toggle('lost', !s)
+  document.querySelectorAll('aside button').forEach((b) => (b.disabled = !s || !!recording))
+  $('status').className = s ? 'meta' : 'meta bad'
+  $('status').textContent = recording
+    ? '● Recorded session'
+    : s
+      ? '● Live on QNX'
+      : 'Stream unavailable'
+  if (!s) return
+  map(s)
+  $('scene').textContent = s.degraded ? 'Scene degraded' : 'Reports current'
+  $('scene').className = s.degraded ? 'bad' : ''
+  $('size').textContent = s.length + ' × ' + s.width + ' m corridor'
+  $('pid').textContent = 'daemon ' + s.daemon
+  $('time').textContent =
+    'Tick 20 ms · ' + s.failures + ' failed notifications · ' + s.late + ' expiries >20 ms late'
+  ;[s.ticks, s.notices, s.us + ' µs', s.expires, s.worst + ' ms'].forEach(
+    (v, i) => ($('m' + i).textContent = v)
+  )
+  for (let i = 0; i < 3; i++) {
+    const [pid, mode] = s.processes[i],
+      d = s.objects.flatMap((o) => o.disks).find((d) => d.source === i)
+    const info = $('src' + i),
+      btn = $(cmd[i])
+    info.textContent =
+      (pid ? 'PID ' + pid : 'Stopped') +
+      ' · ' +
+      (!d ? 'Waiting' : d.left ? d.left + ' ms left' : 'Expired')
+    info.className = mode === 1 && d?.left ? '' : 'bad'
+    btn.textContent = mode === 1 ? 'Stop' : mode ? 'Reset' : 'Restart'
+    btn.className = mode === 1 ? 'stop' : 'recover'
+  }
+  for (let [id, yes] of Object.entries({
+    skew: s.processes[0][1] === 2,
+    conflict: s.processes[1][1] === 3,
+    load: s.processes[3][1],
+    short: s.length === 9,
+    wide: s.width === 7,
+    normal: s.length === 20 && s.width === 3.5
+  })) {
+    $(id).classList.toggle('active', !!yes)
+    $(id).setAttribute('aria-pressed', !!yes)
+  }
+  for (let [id, key] of [
+    [17, 'a'],
+    [23, 'b']
+  ]) {
+    const o = s.objects.find((x) => x.id === id),
+      v = $(key)
+    v.className = o?.degraded ? 'bad' : ''
+    v.textContent = !o
+      ? 'Waiting'
+      : id === 17 && s.processes[0][1] === 2
+        ? 'Clock fault'
+        : o.flags & 32
+          ? 'Clock limit'
+          : o.flags & 2
+            ? 'Expired report'
+            : o.flags & 4
+              ? 'Sensor conflict'
+              : o.degraded
+                ? 'Incomplete'
+                : o.entry === 0
+                  ? 'Possible overlap within 50 ms'
+                  : o.entry > 0
+                    ? 'Possible entry · ' + o.entry + ' ms'
+                    : 'Tracking'
+  }
 }
-async function send(path){
- const response=await fetch(path,{method:'POST',headers:{'X-BlindClock':'2'}})
- if(!response.ok)throw Error(response.status)
+
+async function send(path) {
+  const response = await fetch(path, { method: 'POST', headers: { 'X-BlindClock': '2' } })
+  if (!response.ok) throw Error(response.status)
 }
-async function poll(){
- try{render(await (await fetch('/state',{signal:AbortSignal.timeout(1200)})).json())}catch{render(null)}
- setTimeout(poll,85)
+
+async function poll() {
+  try {
+    render(await (await fetch('/state', { signal: AbortSignal.timeout(1200) })).json())
+  } catch {
+    render(null)
+  }
+  setTimeout(poll, 85)
 }
-if(recording){
- $('lab').outerHTML='<button id="play">Pause</button><input type="range" aria-label="Recorded frame" id="scrub" min="0" value="0">'
- const slider=$('scrub');slider.max=recording.length-1
- const jumps=document.createElement('select')
- jumps.setAttribute('aria-label','Jump to recorded event')
- jumps.style.cssText='background:#263f52;border:1px solid #486075;border-radius:6px;color:white;padding:7px;font:15px Segoe UI'
- jumps.add(new Option('Inspect an event…',''))
- for(const [name,pick] of [
-  ['Roadside stops',s=>!s.processes[0][0]],
-  ['Expiry',s=>s.expires>0],
-  ['Recovery',s=>s.expires>0&&!s.degraded],
-  ['Clock fault',s=>s.processes[0][1]===2&&s.degraded],
-  ['Conflicting peer',s=>s.processes[1][1]===3&&s.objects.some(o=>o.flags&4)],
-  ['9 m corridor',s=>s.length===9],
-  ['Wide corridor',s=>s.width===7],
-  ['CPU competition',s=>s.processes[3][0]>0],
-  ['Peer stops',s=>!s.processes[1][0]],
-  ['LiDAR stops',s=>!s.processes[2][0]]]){
-  const i=recording.findIndex(pick)
-  if(i>=0)jumps.add(new Option(name,String(i)))
- }
- jumps.onchange=()=>{if(jumps.value!==''){slider.value=jumps.value;slider.oninput()}}
- slider.before(jumps)
- let playing=true
- function toggle(on){if(on)jumps.value='';playing=on;$('play').textContent=on?'Pause':'Play'}
- $('play').onclick=()=>toggle(!playing)
- slider.oninput=()=>{if(jumps.value!==slider.value)jumps.value='';toggle(false);render(recording[+slider.value])}
- function step(){
-  let i=+slider.value
-  if(playing){i=(i+1)%recording.length;slider.value=i;render(recording[i])}
-  setTimeout(step,playing?Math.max(1,(recording[i+1]?.time-recording[i].time)||100):60)
- }
- step()
-}else{
- document.querySelector('aside').onclick=e=>{
-  if(!sample||!e.target.matches('button'))return
-  const id=e.target.id,i=cmd.indexOf(id),active=e.target.classList.contains('active')
-  const op=i>=0?(sample.processes[i][1]===1?'-':'')+id:active?({skew:'road',conflict:'peer',load:'-load'}[id]||id):id
-  send('/control/'+op).catch(()=>render(null))
- }
- $('retry').onclick=()=>send('/start').catch(()=>render(null))
- send('/start').catch(()=>render(null)).finally(poll)
+if (recording) {
+  $('lab').outerHTML =
+    '<button id="play">Pause</button><input type="range" aria-label="Recorded frame" id="scrub" min="0" value="0">'
+  const slider = $('scrub')
+  slider.max = recording.length - 1
+  const jumps = document.createElement('select')
+  jumps.setAttribute('aria-label', 'Jump to recorded event')
+  jumps.style.cssText =
+    'background:#263f52;border:1px solid #486075;border-radius:6px;color:white;padding:7px;font:15px Segoe UI'
+  jumps.add(new Option('Inspect an event…', ''))
+  for (const [name, pick] of [
+    ['Roadside stops', (s) => !s.processes[0][0]],
+    ['Expiry', (s) => s.expires > 0],
+    ['Recovery', (s) => s.expires > 0 && !s.degraded],
+    ['Clock fault', (s) => s.processes[0][1] === 2 && s.degraded],
+    ['Conflicting peer', (s) => s.processes[1][1] === 3 && s.objects.some((o) => o.flags & 4)],
+    ['9 m corridor', (s) => s.length === 9],
+    ['Wide corridor', (s) => s.width === 7],
+    ['CPU competition', (s) => s.processes[3][0] > 0],
+    ['Peer stops', (s) => !s.processes[1][0]],
+    ['LiDAR stops', (s) => !s.processes[2][0]]
+  ]) {
+    const i = recording.findIndex(pick)
+    if (i >= 0) jumps.add(new Option(name, String(i)))
+  }
+  jumps.onchange = () => {
+    if (jumps.value !== '') {
+      slider.value = jumps.value
+      slider.oninput()
+    }
+  }
+  slider.before(jumps)
+  let playing = true
+  function toggle(on) {
+    if (on) jumps.value = ''
+    playing = on
+    $('play').textContent = on ? 'Pause' : 'Play'
+  }
+  $('play').onclick = () => toggle(!playing)
+  slider.oninput = () => {
+    if (jumps.value !== slider.value) jumps.value = ''
+    toggle(false)
+    render(recording[+slider.value])
+  }
+  function step() {
+    let i = +slider.value
+    if (playing) {
+      i = (i + 1) % recording.length
+      slider.value = i
+      render(recording[i])
+    }
+    setTimeout(
+      step,
+      playing ? Math.max(1, recording[i + 1]?.time - recording[i].time || 100) : 60
+    )
+  }
+  step()
+} else {
+  document.querySelector('aside').onclick = (e) => {
+    if (!sample || !e.target.matches('button')) return
+    const id = e.target.id,
+      i = cmd.indexOf(id),
+      active = e.target.classList.contains('active')
+    const op =
+      i >= 0
+        ? (sample.processes[i][1] === 1 ? '-' : '') + id
+        : active
+          ? { skew: 'road', conflict: 'peer', load: '-load' }[id] || id
+          : id
+    send('/control/' + op).catch(() => render(null))
+  }
+  $('retry').onclick = () => send('/start').catch(() => render(null))
+  send('/start')
+    .catch(() => render(null))
+    .finally(poll)
 }
-window.onresize=()=>{if(sample)map(sample)}
+window.onresize = () => {
+  if (sample) map(sample)
+}
 </script>
 </html>

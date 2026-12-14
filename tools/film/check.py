@@ -1,43 +1,48 @@
 """Exercise the source and portable presentations without a VM or network."""
+
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-here=Path(__file__).resolve().parent
-out=here.parents[1]/'build'
+here = Path(__file__).resolve().parent
+out = here.parents[1] / 'build'
 with sync_playwright() as p:
-    browser=p.chromium.launch()
-    for file in (here/'index.html',out/'BlindClock-Interactive.html'):
-        page=browser.new_page(viewport=dict(width=1440,height=900),offline=True)
+    browser = p.chromium.launch()
+    for file in (here / 'index.html', out / 'BlindClock-Interactive.html'):
+        page = browser.new_page(viewport=dict(width=1440, height=900), offline=True)
         page.set_default_timeout(6000)
-        errors=[]
-        page.on("pageerror",lambda e:errors.append(str(e)))
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(file.as_uri())
-        page.wait_for_function("document.getElementById('fault').readyState>=2 && document.getElementById('lab').readyState>=2")
-        assert page.locator('#chapter option').count()==11
+        page.wait_for_function(
+            "document.getElementById('fault').readyState>=2 && document.getElementById('lab').readyState>=2"
+        )
+        assert page.locator('#chapter option').count() == 11
         page.click('#play')
         page.wait_for_function("document.querySelector('audio').currentTime>0.15")
         # Expiry and radius must advance together, even between captured frames.
-        assert page.evaluate("""() => window.cases.crossing[13].frames.slice(0,-1).every((frame,i)=>{
+        assert page.evaluate(
+            """() => window.cases.crossing[13].frames.slice(0,-1).every((frame,i)=>{
             const shown=replay(550+i*50+49)
             return shown[5]===frame[5] && shown[6]===frame[6]
-        })""")
+        })"""
+        )
         page.click('#sound')
         assert page.evaluate("document.getElementById('score').muted")
         page.click('#play')
         for i in range(11):
-            page.select_option('#chapter',index=i)
-            assert page.evaluate('indexAt(current)')==i
+            page.select_option('#chapter', index=i)
+            assert page.evaluate('indexAt(current)') == i
         page.evaluate("jump(75)")
         page.wait_for_function("!document.getElementById('fault').seeking")
         page.click('#try')
-        lab=page.frame_locator('#experimentframe')
+        lab = page.frame_locator('#experimentframe')
         lab.locator('#clock').select_option(index=2)
         assert '676' in lab.locator('#paired').inner_text()
         assert '365' in lab.locator('#scores').inner_text()
         page.click('#back')
         assert page.evaluate("current===75 && !playing")
-        for width in (375,810,1366):
-            page.set_viewport_size({'width':width,'height':812})
+        for width in (375, 810, 1366):
+            page.set_viewport_size({'width': width, 'height': 812})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.evaluate('jump(137.8)')
         page.click('#play')
@@ -50,7 +55,7 @@ with sync_playwright() as p:
         assert page.evaluate("current>=5")
         page.keyboard.press('ArrowLeft')
         assert page.evaluate("current<1")
-        if file.parent==out:
+        if file.parent == out:
             page.click('#session')
             lab.locator('#scrub').wait_for()
             assert lab.locator('#road').is_disabled()
@@ -64,7 +69,7 @@ with sync_playwright() as p:
             page.click('#try')
             lab.locator('#clock').wait_for()
             page.click('#back')
-        assert not errors,errors
-        print('PASS',file.name)
+        assert not errors, errors
+        print('PASS', file.name)
         page.close()
     browser.close()

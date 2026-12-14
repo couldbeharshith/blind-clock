@@ -11,12 +11,14 @@
 #define SERVICE "blindclock.v2"
 #define VERSION 2
 #endif
-enum bc_operation { BC_PUT=0x5101, BC_READ, BC_RETIRE, BC_SUBSCRIBE, BC_CONFIG };
+enum bc_operation { BC_PUT = 0x5101, BC_READ, BC_RETIRE, BC_SUBSCRIBE, BC_CONFIG };
+
 typedef struct {
     uint16_t type, version;
     bc_report report;
     struct sigevent event;
 } bc_request;
+
 typedef struct {
     uint32_t result, version;
     uint64_t pulses, longest_gap_ms, idle_expiries;
@@ -31,8 +33,10 @@ typedef struct {
 static inline int64_t bc_now(void)
 {
     struct timespec t;
-    if (clock_gettime(CLOCK_MONOTONIC,&t) == -1) return -1;
-    return (int64_t)t.tv_sec*1000+t.tv_nsec/1000000;
+    if (clock_gettime(CLOCK_MONOTONIC, &t) == -1)
+        return -1;
+
+    return (int64_t)t.tv_sec * 1000 + t.tv_nsec / 1000000;
 }
 
 /* Local QNX channel only. One connection per client thread. */

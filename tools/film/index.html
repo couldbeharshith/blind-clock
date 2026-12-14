@@ -4,28 +4,202 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BlindClock • The hidden crossing</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111e2c;color:#f4f6f3;font:16px/1.45 Inter,Arial,sans-serif}
-main{margin:0 auto;max-width:1800px;width:min(100%,calc((100svh - 162px) * 16 / 9));min-width:min(100%,720px)}
-canvas{display:block;width:100%;aspect-ratio:16/9;cursor:pointer}
-#stage{background:#111e2c;position:relative}
-#stage:fullscreen{display:grid;align-content:center;background:#07121b}#stage:fullscreen canvas{width:min(100vw,calc((100vh - 75px) * 16 / 9));margin:auto}
-nav,header,footer{display:flex;gap:16px;align-items:center;padding:14px 16px}
-header,footer{justify-content:space-between;font-size:14px;color:#bccecf}a{color:#97e6d3;text-underline-offset:4px}
-button,select{background:none;color:inherit;font:inherit;cursor:pointer;border:0;padding:7px}button:hover{color:#a3f1d4}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffba81}
-#play{background:#ecf3ee;color:#112333;font-weight:700;border-radius:6px;min-width:90px;padding:8px 16px}
-#seek{flex:1;min-width:45px;accent-color:#74ebc5;cursor:pointer}output{font-variant-numeric:tabular-nums;font-size:14px}
-select{background:#213448;max-width:230px;border-radius:5px;font-size:14px}
-#try{border-radius:6px;padding:9px 13px;background:#264156;color:#9ef0d1;font-weight:bold}
-#try:hover{background:#375369}
-#experiment{width:min(100%,1290px);border:0;border-radius:12px;padding:0;background:#f6f5ef}
-#experiment::backdrop{background:#050f1bee}
-#experiment iframe{border:0;width:100%;height:calc(90svh - 63px);display:block}
-#experiment div{padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#12353b;color:white}
-#back{color:#112837;background:#a2f4d5;font-weight:600;border-radius:5px;padding:10px 14px}
-#words{display:none}
-video{display:none}#full{font-size:22px}footer{padding-top:0}summary{cursor:pointer}
-@media(max-width:740px){#words{display:block;font-size:16px;padding:2px 12px 18px;color:#d8e5e9}#stage:fullscreen #words{display:none}main{width:100%}nav,header,footer{flex-wrap:wrap;gap:10px;font-size:13px}#seek{order:-1;flex-basis:100%}#play{min-width:70px;padding:7px}select{order:5;max-width:100%}footer{align-items:start}nav{padding:8px}#stage:fullscreen canvas{width:min(100vw,calc((100vh - 116px) * 16 / 9))}}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #111e2c;
+  color: #f4f6f3;
+  font:
+    16px/1.45 Inter,
+    Arial,
+    sans-serif;
+}
+main {
+  margin: 0 auto;
+  max-width: 1800px;
+  width: min(100%, calc((100svh - 162px) * 16 / 9));
+  min-width: min(100%, 720px);
+}
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  cursor: pointer;
+}
+#stage {
+  background: #111e2c;
+  position: relative;
+}
+#stage:fullscreen {
+  display: grid;
+  align-content: center;
+  background: #07121b;
+}
+#stage:fullscreen canvas {
+  width: min(100vw, calc((100vh - 75px) * 16 / 9));
+  margin: auto;
+}
+nav,
+header,
+footer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+}
+header,
+footer {
+  justify-content: space-between;
+  font-size: 14px;
+  color: #bccecf;
+}
+a {
+  color: #97e6d3;
+  text-underline-offset: 4px;
+}
+button,
+select {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 7px;
+}
+button:hover {
+  color: #a3f1d4;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffba81;
+}
+#play {
+  background: #ecf3ee;
+  color: #112333;
+  font-weight: 700;
+  border-radius: 6px;
+  min-width: 90px;
+  padding: 8px 16px;
+}
+#seek {
+  flex: 1;
+  min-width: 45px;
+  accent-color: #74ebc5;
+  cursor: pointer;
+}
+output {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+select {
+  background: #213448;
+  max-width: 230px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+#try {
+  border-radius: 6px;
+  padding: 9px 13px;
+  background: #264156;
+  color: #9ef0d1;
+  font-weight: bold;
+}
+#try:hover {
+  background: #375369;
+}
+#experiment {
+  width: min(100%, 1290px);
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: #f6f5ef;
+}
+#experiment::backdrop {
+  background: #050f1bee;
+}
+#experiment iframe {
+  border: 0;
+  width: 100%;
+  height: calc(90svh - 63px);
+  display: block;
+}
+#experiment div {
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #12353b;
+  color: white;
+}
+#back {
+  color: #112837;
+  background: #a2f4d5;
+  font-weight: 600;
+  border-radius: 5px;
+  padding: 10px 14px;
+}
+#words {
+  display: none;
+}
+video {
+  display: none;
+}
+#full {
+  font-size: 22px;
+}
+footer {
+  padding-top: 0;
+}
+summary {
+  cursor: pointer;
+}
+@media (max-width: 740px) {
+  #words {
+    display: block;
+    font-size: 16px;
+    padding: 2px 12px 18px;
+    color: #d8e5e9;
+  }
+  #stage:fullscreen #words {
+    display: none;
+  }
+  main {
+    width: 100%;
+  }
+  nav,
+  header,
+  footer {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+  }
+  #seek {
+    order: -1;
+    flex-basis: 100%;
+  }
+  #play {
+    min-width: 70px;
+    padding: 7px;
+  }
+  select {
+    order: 5;
+    max-width: 100%;
+  }
+  footer {
+    align-items: start;
+  }
+  nav {
+    padding: 8px;
+  }
+  #stage:fullscreen canvas {
+    width: min(100vw, calc((100vh - 116px) * 16 / 9));
+  }
+}
 </style>
 <main>
 <header><span>BlindClock &nbsp; / &nbsp; A guided demonstration</span><button id="try">Try the junction lab ↗</button></header>

@@ -5,11 +5,21 @@
 #define BC_TRACKS 32
 #define BC_SOURCES 4
 #define BC_LIMIT_MS INT64_C(1000000000000)
+
 enum bc_source { LIDAR, CAMERA, PEER, ROADSIDE };
+
 enum bc_result { ACCEPTED, DUPLICATE, REORDERED, INVALID, FULL, GAP };
+
 enum bc_reason {
-    MISSING=1, EXPIRED=2, CONFLICT=4, SEQUENCE_GAP=8, SILENT=16,
-    CLOCK_LIMIT=32, LOW_CONFIDENCE=64, OVERLAP=128, APPROACH=256
+    MISSING = 1,
+    EXPIRED = 2,
+    CONFLICT = 4,
+    SEQUENCE_GAP = 8,
+    SILENT = 16,
+    CLOCK_LIMIT = 32,
+    LOW_CONFIDENCE = 64,
+    OVERLAP = 128,
+    APPROACH = 256
 };
 
 typedef struct {
@@ -33,7 +43,7 @@ typedef struct {
     double length, half_width; /* zero selects 20 m by 3.5 m */
     bc_track tracks[BC_TRACKS];
     int64_t now_ms;
-    uint64_t counts[GAP+1];
+    uint64_t counts[GAP + 1];
     uint64_t skipped;
     int64_t invalid_until;
     uint32_t pending[BC_TRACKS], overflow_latched;
@@ -56,7 +66,7 @@ typedef struct {
 
 typedef struct {
     int64_t now_ms;
-    uint64_t counts[GAP+1], skipped;
+    uint64_t counts[GAP + 1], skipped;
     uint32_t count, degraded, impaired;
     double length, half_width;
     uint32_t possible[16], unknown[16]; /* 32 x 16 cells, 1 m each */

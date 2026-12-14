@@ -4,32 +4,219 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BlindClock • Junction lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17393d;font:16px/1.45 "Segoe UI",sans-serif}
-main{max-width:1260px;margin:auto;padding:0 4% 60px}
-header,nav,.line,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:22px 0;border-bottom:1px solid #bcc8c1}
-strong{font-size:23px;letter-spacing:-1px;display:flex;gap:10px;align-items:center}
-h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.05em;line-height:1.08;margin:30px 0 8px}
-h2{font-size:24px;letter-spacing:-.6px;margin:0}
-p{margin:0 0 20px;color:#486364}
-.grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(260px,1fr);gap:28px}
-#street{width:100%;display:block;border-radius:13px;background:#d9e2d3}
-button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #abc0b8;background:white;padding:7px;border-radius:7px}
-button{background:#095b55;color:white;min-width:96px}input{accent-color:#095b55;width:100%;min-width:40px}
-nav{padding:16px 0}output,td{font-variant-numeric:tabular-nums;white-space:nowrap}
-label{display:flex;align-items:center;justify-content:space-between;margin:11px 0}
-aside{padding:6px 0}small,.key{font-size:14px}.key{flex-wrap:wrap;justify-content:flex-start;gap:16px}
-#verdict{border-radius:10px;padding:15px;background:#d9ece6;margin:18px 0 0}
-#verdict.stale{background:#ffe2c8;color:#803314}
-#verdict b{font-size:21px}#why{margin:5px 0 0;font-size:15px;color:inherit}
-section{margin-top:28px;border-top:1px solid #bcc8c1;padding-top:20px}
-table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:10px 4px;border-bottom:1px solid #d4ddd6}
-td:first-child,th:first-child{text-align:left}tr:last-child td{font-weight:bold;color:#00645b}
-#details{padding-top:12px}svg text{font:600 16px "Segoe UI",sans-serif}
-@media(max-width:800px){.grid{display:block}aside{padding-top:22px}header small{max-width:140px;text-align:right}table{font-size:13px}main{padding:0 4% 34px}.key{font-size:12px;gap:8px}nav{gap:6px}button{min-width:65px}}
-#fleet label{gap:9px}#policy input{margin:20px 0}#policy select{max-width:100%;text-overflow:ellipsis}
-#policy p,#fleet p{margin:12px 0}header{flex-wrap:wrap}
-@media(max-width:480px){td,th{padding:7px 2px;font-size:12px}td:first-child{white-space:normal;overflow-wrap:anywhere}}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f5ef;
+  color: #17393d;
+  font:
+    16px/1.45 'Segoe UI',
+    sans-serif;
+}
+main {
+  max-width: 1260px;
+  margin: auto;
+  padding: 0 4% 60px;
+}
+header,
+nav,
+.line,
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid #bcc8c1;
+}
+strong {
+  font-size: 23px;
+  letter-spacing: -1px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  margin: 30px 0 8px;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+p {
+  margin: 0 0 20px;
+  color: #486364;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr);
+  gap: 28px;
+}
+#street {
+  width: 100%;
+  display: block;
+  border-radius: 13px;
+  background: #d9e2d3;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #abc0b8;
+  background: white;
+  padding: 7px;
+  border-radius: 7px;
+}
+button {
+  background: #095b55;
+  color: white;
+  min-width: 96px;
+}
+input {
+  accent-color: #095b55;
+  width: 100%;
+  min-width: 40px;
+}
+nav {
+  padding: 16px 0;
+}
+output,
+td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 11px 0;
+}
+aside {
+  padding: 6px 0;
+}
+small,
+.key {
+  font-size: 14px;
+}
+.key {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 16px;
+}
+#verdict {
+  border-radius: 10px;
+  padding: 15px;
+  background: #d9ece6;
+  margin: 18px 0 0;
+}
+#verdict.stale {
+  background: #ffe2c8;
+  color: #803314;
+}
+#verdict b {
+  font-size: 21px;
+}
+#why {
+  margin: 5px 0 0;
+  font-size: 15px;
+  color: inherit;
+}
+section {
+  margin-top: 28px;
+  border-top: 1px solid #bcc8c1;
+  padding-top: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+td,
+th {
+  padding: 10px 4px;
+  border-bottom: 1px solid #d4ddd6;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+tr:last-child td {
+  font-weight: bold;
+  color: #00645b;
+}
+#details {
+  padding-top: 12px;
+}
+svg text {
+  font:
+    600 16px 'Segoe UI',
+    sans-serif;
+}
+@media (max-width: 800px) {
+  .grid {
+    display: block;
+  }
+  aside {
+    padding-top: 22px;
+  }
+  header small {
+    max-width: 140px;
+    text-align: right;
+  }
+  table {
+    font-size: 13px;
+  }
+  main {
+    padding: 0 4% 34px;
+  }
+  .key {
+    font-size: 12px;
+    gap: 8px;
+  }
+  nav {
+    gap: 6px;
+  }
+  button {
+    min-width: 65px;
+  }
+}
+#fleet label {
+  gap: 9px;
+}
+#policy input {
+  margin: 20px 0;
+}
+#policy select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+#policy p,
+#fleet p {
+  margin: 12px 0;
+}
+header {
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  td,
+  th {
+    padding: 7px 2px;
+    font-size: 12px;
+  }
+  td:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 </style>
 <main>
 <header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#07665d" stroke-width="3"><path d="M29 16A13 13 0 1 1 16 3M16 8V16L24 20"/><circle cx="25" cy="6" r="3" fill="#ec7843" stroke="none"/></svg>BlindClock</strong><a id="testbed" hidden href="/live">Live testbed</a><small id="mode">Loading QNX measurements…</small></header>
@@ -119,90 +306,252 @@ td:first-child,th:first-child{text-align:left}tr:last-child td{font-weight:bold;
 <script src="cases.js"></script>
 <script src="film/study.js"></script>
 <script>
-const $=id=>document.getElementById(id)
-function timing(){
- const runs=window.timings[$('trial').selectedIndex]
- const max=Math.max(...runs.map(r=>r[1]))
- $('timing').innerHTML=runs.map((r,i)=>'<tr><td>'+['Idle · default','Busy · default','Busy · priority +1'][i]+'</td>'+r.map((v,j)=>'<td style="background:'+(j===1?'linear-gradient(to right,#c6e1d7 '+(100*v/max)+'%,transparent 0)':'none')+'">'+(v/1e6).toFixed(3)+' ms</td>').join('')+'</tr>').join('')
+const $ = (id) => document.getElementById(id)
+
+function timing() {
+  const runs = window.timings[$('trial').selectedIndex]
+  const max = Math.max(...runs.map((r) => r[1]))
+  $('timing').innerHTML = runs
+    .map(
+      (r, i) =>
+        '<tr><td>' +
+        ['Idle · default', 'Busy · default', 'Busy · priority +1'][i] +
+        '</td>' +
+        r
+          .map(
+            (v, j) =>
+              '<td style="background:' +
+              (j === 1
+                ? 'linear-gradient(to right,#c6e1d7 ' + (100 * v) / max + '%,transparent 0)'
+                : 'none') +
+              '">' +
+              (v / 1e6).toFixed(3) +
+              ' ms</td>'
+          )
+          .join('') +
+        '</tr>'
+    )
+    .join('')
 }
-$('trial').onchange=timing
-if(window.timings)timing()
-let frames=[],timer,request=0
-function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
-function show(i){
- const [t,y,last,cv,mid,r,left,gain,entry,flags,age]=frames[i]
- $('seek').value=i
- $('time').textContent=(t/1000).toFixed(2)+' s'
- for(const [id,pos] of [['bike',y],['old',last]])$(id).setAttribute('transform','translate(480 '+(295-24*pos)+')')
- const disk=$('disk'),color=left?'#65f6ce':'#ffae68'
- for(const [k,v] of Object.entries({cy:295-24*mid,r:24*r,fill:color,stroke:color}))disk.setAttribute(k,v)
- $('region').textContent='◯ '+r.toFixed(2)+' m reachable radius'
- $('error').textContent='Last point off by '+Math.abs(y-last).toFixed(2)+' m'
- $('verdict').className=left?'':'stale'
- $('life').textContent=left?left+' ms of precision left':'Precision expired'
- $('why').textContent=(flags&16?'Radio silent. ':flags&32?'Clock uncertainty alone exceeds the budget. ':!left?'Outside the precision policy. ':'Within the 2 m budget. ')+(entry<0?'No predicted entry within 2 s.':entry===0?'Possible lane overlap now.':'Possible lane entry in '+entry+'–'+(entry+50)+' ms.')
- $('details').innerHTML='Actual age <b>'+age+' ms</b><br>Exact midpoint gain <b>+'+gain+' ms</b><br>Projected center error <b>'+Math.abs(y-mid).toFixed(2)+' m</b>'
+$('trial').onchange = timing
+if (window.timings) timing()
+let frames = [],
+  timer,
+  request = 0
+
+function stop() {
+  clearInterval(timer)
+  timer = null
+  $('play').textContent = 'Play'
 }
-async function update(){
- stop()
- const id=++request
- const idx=['lag','clock','outage'].map(k=>$(k).selectedIndex)
- const n=9*idx[0]+3*idx[1]+idx[2]
- $('mode').textContent='Computing…'
- $('play').disabled=$('seek').disabled=true
- try{
- const [a,b]=window.connected?await (await fetch('/run/'+['lag','clock','outage'].map(k=>parseInt($(k).value)).join('/'))).json():[window.cases.crossing[n],window.cases.city[n]]
- if(id!==request)return
- frames=a.frames
- $('seek').max=frames.length-1
- show(frames.findIndex(f=>f[0]===2000))
- $('scores').innerHTML=['Last position','Velocity + 500 ms cutoff','BlindClock'].map((s,i)=>'<tr><td>'+s+'</td><td>'+b.used[i]+'</td><td>'+(b.n-b.used[i])+'</td><td>'+(b.used[i]?b.miss[i]:'—')+'</td></tr>').join('')
- $('paired').textContent=b.paired[0]?'On the same '+b.paired[0]+' frames, velocity exceeded 2 m error '+b.paired[1]+' times and BlindClock '+b.paired[2]+' times.':'No shared predictions in this scenario.'
- $('note').textContent=b.outside+' of '+b.n+' reference points fell outside the predicted disk. Mean radius '+b.meanRadius.toFixed(2)+' m.'
- $('mode').textContent=window.connected?'QNX 8.0 · Live computation':'QNX 8.0 · Recorded results'
- $('play').disabled=$('seek').disabled=false
- }catch(e){if(id===request){$('mode').textContent='Results unavailable · check guest or cases.js';$('scores').replaceChildren();$('note').textContent=$('paired').textContent='';$('life').textContent='No result';$('why').textContent=$('details').textContent='';$('street').style.visibility='hidden'}return}
- $('street').style.visibility='visible'
+
+function show(i) {
+  const [t, y, last, cv, mid, r, left, gain, entry, flags, age] = frames[i]
+  $('seek').value = i
+  $('time').textContent = (t / 1000).toFixed(2) + ' s'
+  for (const [id, pos] of [
+    ['bike', y],
+    ['old', last]
+  ])
+    $(id).setAttribute('transform', 'translate(480 ' + (295 - 24 * pos) + ')')
+  const disk = $('disk'),
+    color = left ? '#65f6ce' : '#ffae68'
+  for (const [k, v] of Object.entries({
+    cy: 295 - 24 * mid,
+    r: 24 * r,
+    fill: color,
+    stroke: color
+  }))
+    disk.setAttribute(k, v)
+  $('region').textContent = '◯ ' + r.toFixed(2) + ' m reachable radius'
+  $('error').textContent = 'Last point off by ' + Math.abs(y - last).toFixed(2) + ' m'
+  $('verdict').className = left ? '' : 'stale'
+  $('life').textContent = left ? left + ' ms of precision left' : 'Precision expired'
+  $('why').textContent =
+    (flags & 16
+      ? 'Radio silent. '
+      : flags & 32
+        ? 'Clock uncertainty alone exceeds the budget. '
+        : !left
+          ? 'Outside the precision policy. '
+          : 'Within the 2 m budget. ') +
+    (entry < 0
+      ? 'No predicted entry within 2 s.'
+      : entry === 0
+        ? 'Possible lane overlap now.'
+        : 'Possible lane entry in ' + entry + '–' + (entry + 50) + ' ms.')
+  $('details').innerHTML =
+    'Actual age <b>' +
+    age +
+    ' ms</b><br>Exact midpoint gain <b>+' +
+    gain +
+    ' ms</b><br>Projected center error <b>' +
+    Math.abs(y - mid).toFixed(2) +
+    ' m</b>'
 }
-$('seek').oninput=()=>{stop();show(+$('seek').value)}
-$('play').onclick=()=>{
- if(timer)return stop()
- if(+$('seek').value===frames.length-1)show(0)
- $('play').textContent='Pause'
- timer=setInterval(()=>{const i=+$('seek').value+1;if(i<frames.length)show(i);if(i>=frames.length-1)stop()},50)
+
+async function update() {
+  stop()
+  const id = ++request
+  const idx = ['lag', 'clock', 'outage'].map((k) => $(k).selectedIndex)
+  const n = 9 * idx[0] + 3 * idx[1] + idx[2]
+  $('mode').textContent = 'Computing…'
+  $('play').disabled = $('seek').disabled = true
+  try {
+    const [a, b] = window.connected
+      ? await (
+          await fetch(
+            '/run/' + ['lag', 'clock', 'outage'].map((k) => parseInt($(k).value)).join('/')
+          )
+        ).json()
+      : [window.cases.crossing[n], window.cases.city[n]]
+    if (id !== request) return
+    frames = a.frames
+    $('seek').max = frames.length - 1
+    show(frames.findIndex((f) => f[0] === 2000))
+    $('scores').innerHTML = ['Last position', 'Velocity + 500 ms cutoff', 'BlindClock']
+      .map(
+        (s, i) =>
+          '<tr><td>' +
+          s +
+          '</td><td>' +
+          b.used[i] +
+          '</td><td>' +
+          (b.n - b.used[i]) +
+          '</td><td>' +
+          (b.used[i] ? b.miss[i] : '—') +
+          '</td></tr>'
+      )
+      .join('')
+    $('paired').textContent = b.paired[0]
+      ? 'On the same ' +
+        b.paired[0] +
+        ' frames, velocity exceeded 2 m error ' +
+        b.paired[1] +
+        ' times and BlindClock ' +
+        b.paired[2] +
+        ' times.'
+      : 'No shared predictions in this scenario.'
+    $('note').textContent =
+      b.outside +
+      ' of ' +
+      b.n +
+      ' reference points fell outside the predicted disk. Mean radius ' +
+      b.meanRadius.toFixed(2) +
+      ' m.'
+    $('mode').textContent = window.connected
+      ? 'QNX 8.0 · Live computation'
+      : 'QNX 8.0 · Recorded results'
+    $('play').disabled = $('seek').disabled = false
+  } catch (e) {
+    if (id === request) {
+      $('mode').textContent = 'Results unavailable · check guest or cases.js'
+      $('scores').replaceChildren()
+      $('note').textContent = $('paired').textContent = ''
+      $('life').textContent = 'No result'
+      $('why').textContent = $('details').textContent = ''
+      $('street').style.visibility = 'hidden'
+    }
+    return
+  }
+  $('street').style.visibility = 'visible'
 }
-document.querySelectorAll('aside select').forEach(s=>s.onchange=update)
+$('seek').oninput = () => {
+  stop()
+  show(+$('seek').value)
+}
+$('play').onclick = () => {
+  if (timer) return stop()
+  if (+$('seek').value === frames.length - 1) show(0)
+  $('play').textContent = 'Pause'
+  timer = setInterval(() => {
+    const i = +$('seek').value + 1
+    if (i < frames.length) show(i)
+    if (i >= frames.length - 1) stop()
+  }, 50)
+}
+document.querySelectorAll('aside select').forEach((s) => (s.onchange = update))
 update()
-function policy(reset){
- const record=window.study.audit[$('bound').value]
- if(reset)$('threshold').value=record.cutoff
- const cut=+$('threshold').value
- $('chosen').textContent=cut+' ms'
- const pct=v=>(v*100).toFixed(2)+'%'
- $('ablation').innerHTML=[cut,-1].map(c=>{
-  const [n,issued,miss]=record.curve[c]
-  return '<tr><td>'+(c<0?'BlindClock':'Fixed')+'</td><td>'+pct(issued/n)+'</td><td>'+miss.toLocaleString('en-US')+'</td><td>'+(issued?pct(miss/issued):'—')+'</td></tr>'
- }).join('')
- $('uncertainty').textContent=cut===record.cutoff?
-  'Fixed minus BlindClock error rate · 95% bootstrap interval from '+record.interval[0]+' to '+record.interval[1]+' percentage points. Positive values favor BlindClock.':
-  'Exploring manually. Choose Closest training coverage to restore the preselected '+record.cutoff+' ms threshold.'
+
+function policy(reset) {
+  const record = window.study.audit[$('bound').value]
+  if (reset) $('threshold').value = record.cutoff
+  const cut = +$('threshold').value
+  $('chosen').textContent = cut + ' ms'
+  const pct = (v) => (v * 100).toFixed(2) + '%'
+  $('ablation').innerHTML = [cut, -1]
+    .map((c) => {
+      const [n, issued, miss] = record.curve[c]
+      return (
+        '<tr><td>' +
+        (c < 0 ? 'BlindClock' : 'Fixed') +
+        '</td><td>' +
+        pct(issued / n) +
+        '</td><td>' +
+        miss.toLocaleString('en-US') +
+        '</td><td>' +
+        (issued ? pct(miss / issued) : '—') +
+        '</td></tr>'
+      )
+    })
+    .join('')
+  $('uncertainty').textContent =
+    cut === record.cutoff
+      ? 'Fixed minus BlindClock error rate · 95% bootstrap interval from ' +
+        record.interval[0] +
+        ' to ' +
+        record.interval[1] +
+        ' percentage points. Positive values favor BlindClock.'
+      : 'Exploring manually. Choose Closest training coverage to restore the preselected ' +
+        record.cutoff +
+        ' ms threshold.'
 }
-$('bound').onchange=$('match').onclick=()=>policy(true)
-$('threshold').oninput=()=>policy(false)
+$('bound').onchange = $('match').onclick = () => policy(true)
+$('threshold').oninput = () => policy(false)
 policy(true)
-function compareFleet(){
- const selected=window.study.rows.filter(r=>(!$('site').value||r.site===$('site').value)&&[['skew','bias'],['outage','drop'],['delay','delay']].every(([k,id])=>!$(id).value||r[k]===+$(id).value))
- const sum=(k,m=$('baseline').value)=>selected.reduce((v,r)=>v+(r.method===m?r[k]:0),0)
- const n=sum('n'),paired=sum('paired'),fmt=x=>x.toLocaleString('en-US')
- $('paircount').textContent=fmt(n)+' opportunities · '+(paired?fmt(paired)+' shared predictions · Errors over 2 m':'No shared predictions')
- $('compare').innerHTML=[$('baseline').value,'blindclock'].map((m,i)=>{
-  const count=sum('issued',m),label=i?'BlindClock':$('baseline').selectedOptions[0].text
-  const errors=paired?fmt(sum(i?'bc_miss':'baseline_miss')):'—'
-  return '<tr><td>'+label+'</td><td>'+fmt(count)+'</td><td>'+(100*count/n).toFixed(1)+'%</td><td>'+errors+'</td></tr>'
- }).join('')
- $('escapes').textContent=sum('issued','blindclock')?fmt(sum('live_outside'))+' recorded positions outside an unexpired disk.':'No BlindClock estimates met the precision and age limits.'
+
+function compareFleet() {
+  const selected = window.study.rows.filter(
+    (r) =>
+      (!$('site').value || r.site === $('site').value) &&
+      [
+        ['skew', 'bias'],
+        ['outage', 'drop'],
+        ['delay', 'delay']
+      ].every(([k, id]) => !$(id).value || r[k] === +$(id).value)
+  )
+  const sum = (k, m = $('baseline').value) =>
+    selected.reduce((v, r) => v + (r.method === m ? r[k] : 0), 0)
+  const n = sum('n'),
+    paired = sum('paired'),
+    fmt = (x) => x.toLocaleString('en-US')
+  $('paircount').textContent =
+    fmt(n) +
+    ' opportunities · ' +
+    (paired ? fmt(paired) + ' shared predictions · Errors over 2 m' : 'No shared predictions')
+  $('compare').innerHTML = [$('baseline').value, 'blindclock']
+    .map((m, i) => {
+      const count = sum('issued', m),
+        label = i ? 'BlindClock' : $('baseline').selectedOptions[0].text
+      const errors = paired ? fmt(sum(i ? 'bc_miss' : 'baseline_miss')) : '—'
+      return (
+        '<tr><td>' +
+        label +
+        '</td><td>' +
+        fmt(count) +
+        '</td><td>' +
+        ((100 * count) / n).toFixed(1) +
+        '%</td><td>' +
+        errors +
+        '</td></tr>'
+      )
+    })
+    .join('')
+  $('escapes').textContent = sum('issued', 'blindclock')
+    ? fmt(sum('live_outside')) + ' recorded positions outside an unexpired disk.'
+    : 'No BlindClock estimates met the precision and age limits.'
 }
-document.querySelectorAll('#fleet select').forEach(e=>e.onchange=compareFleet)
+document.querySelectorAll('#fleet select').forEach((e) => (e.onchange = compareFleet))
 compareFleet()
-if(window.connected)document.getElementById('testbed').hidden=false
+if (window.connected) document.getElementById('testbed').hidden = false
 </script></html>

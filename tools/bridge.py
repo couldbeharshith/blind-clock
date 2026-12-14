@@ -1,11 +1,26 @@
 """One local session owns one remote supervisor. Commands are data on stdin."""
+
 from threading import Lock, Thread
 import json
 import subprocess as sp
 import time
 
-COMMANDS = {'road','-road','peer','-peer','lidar','-lidar','load','-load',
-            'short','wide','normal','conflict','skew'}
+COMMANDS = {
+    'road',
+    '-road',
+    'peer',
+    '-peer',
+    'lidar',
+    '-lidar',
+    'load',
+    '-load',
+    'short',
+    'wide',
+    'normal',
+    'conflict',
+    'skew',
+}
+
 
 class Session:
     def __init__(self, command):
@@ -25,9 +40,10 @@ class Session:
                 self.process.stdout.close()
                 self.latest = None
                 self.last = 0
-            self.process = sp.Popen(self.command, text=True, bufsize=1,
-                                    stdout=sp.PIPE, stdin=sp.PIPE)
-            self.reader = Thread(target=self.read,daemon=True)
+            self.process = sp.Popen(
+                self.command, text=True, bufsize=1, stdout=sp.PIPE, stdin=sp.PIPE
+            )
+            self.reader = Thread(target=self.read, daemon=True)
             self.reader.start()
 
     def read(self):
@@ -40,8 +56,11 @@ class Session:
 
     def state(self):
         with self.lock:
-            if (not self.process or self.process.poll() is not None or
-                    time.monotonic()-self.last > .8):
+            if (
+                not self.process
+                or self.process.poll() is not None
+                or time.monotonic() - self.last > 0.8
+            ):
                 return None
             return self.latest
 
@@ -50,7 +69,7 @@ class Session:
             return False
         try:
             with self.lock:
-                self.process.stdin.write(command+'\n')
+                self.process.stdin.write(command + '\n')
                 self.process.stdin.flush()
             return True
         except OSError:
@@ -58,7 +77,8 @@ class Session:
 
     def close(self):
         p = self.process
-        if p is None or p.stdin.closed: return
+        if p is None or p.stdin.closed:
+            return
         try:
             p.stdin.write('quit\n')
             p.stdin.close()
@@ -71,4 +91,3 @@ class Session:
             p.wait()
         self.reader.join(2)
         p.stdout.close()
-
